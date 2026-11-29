@@ -457,4 +457,6 @@ P.AddTranslations(P.L, "esES", {
 	["Même personnage que %s ?"] = "¿Mismo personaje que %s?",
 	["Fusion refusée à la connexion."] = "Fusión rechazada al conectarse.",
 	["Clic : fusionner ces fiches"] = "Clic: fusionar estas fichas",
+	-- UI_Menu.lua
+	["Retour"] = "Volver",
 })

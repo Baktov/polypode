@@ -121,10 +121,60 @@ local function EnsureButton(row)
 	return row.actionButton
 end
 
+-- Interface manette : la liste déroulante de Blizzard (menu rempli par l'addon) déclenche un blocage
+-- à sa fermeture (UI_Menu.lua) ; un bouton au libellé du choix ouvre le menu de Polypode à la place.
+local function ChoiceLabel(item)
+	local current = item.setting:GetValue()
+	for _, value in ipairs(item.values) do
+		if value[1] == current then
+			return value[2]
+		end
+	end
+	return ""
+end
+
+local function EnsureChoice(row)
+	if not row.choiceButton then
+		local button = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
+		button:SetSize(CONTROL_WIDTH, 22)
+		button:SetPoint("RIGHT", -4, 0)
+		button:SetScript("OnClick", function(self)
+			local item = row.data
+			if not (item and item.kind == "dropdown") then
+				return
+			end
+			P.ContextMenu(self, function(_, root)
+				root:CreateTitle(item.setting:GetName())
+				for _, value in ipairs(item.values) do
+					root:CreateRadio(value[2], function(data)
+						return item.setting:GetValue() == data
+					end, function(data)
+						item.setting:SetValue(data)
+						self:SetText(ChoiceLabel(item))
+					end, value[1])
+				end
+			end)
+		end)
+		button:SetScript("OnEnter", function(self)
+			ShowItemTooltip(self, row.data)
+		end)
+		button:SetScript("OnLeave", GameTooltip_Hide)
+		if P.SkinButton then
+			P.SkinButton(button)
+		end
+		row.choiceButton = button
+	end
+	return row.choiceButton
+end
+
 -- Habille une ligne selon son option : case à gauche du libellé, curseur, liste ou bouton à droite.
 local function FillRow(row, item)
 	row.filling = true
 	local kind = item.kind
+	local gamepadChoice = kind == "dropdown" and P.IsGamepadUI()
+	if row.choiceButton then
+		row.choiceButton:SetShown(gamepadChoice)
+	end
 	if row.check then
 		row.check:SetShown(kind == "check")
 	end
@@ -132,7 +182,7 @@ local function FillRow(row, item)
 		row.slider:SetShown(kind == "slider")
 	end
 	if row.dropdown then
-		row.dropdown:SetShown(kind == "dropdown")
+		row.dropdown:SetShown(kind == "dropdown" and not gamepadChoice)
 	end
 	if row.actionButton then
 		row.actionButton:SetShown(kind == "button")
@@ -157,6 +207,12 @@ local function FillRow(row, item)
 	elseif kind == "button" then
 		local button = EnsureButton(row)
 		button:SetText(item.text or "")
+		button:Show()
+		row.text:SetPoint("LEFT", 6, 0)
+		row.text:SetPoint("RIGHT", button, "LEFT", -6, 0)
+	elseif gamepadChoice then
+		local button = EnsureChoice(row)
+		button:SetText(ChoiceLabel(item))
 		button:Show()
 		row.text:SetPoint("LEFT", 6, 0)
 		row.text:SetPoint("RIGHT", button, "LEFT", -6, 0)

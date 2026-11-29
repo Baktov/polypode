@@ -457,4 +457,6 @@ P.AddTranslations(P.L, "itIT", {
 	["Même personnage que %s ?"] = "Stesso personaggio di %s?",
 	["Fusion refusée à la connexion."] = "Unione rifiutata all'accesso.",
 	["Clic : fusionner ces fiches"] = "Clic: unisci queste schede",
+	-- UI_Menu.lua
+	["Retour"] = "Indietro",
 })

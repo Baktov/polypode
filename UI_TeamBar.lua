@@ -503,7 +503,7 @@ end
 local function ShowBarMenu(owner)
 	local state = P.charDb.teamBar
 	local solo = P.IsSoloMode()
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(solo and P.GetDisplayName(P.GetCharKey())
 			or P.GetSelectedTeam() or L["Aucune équipe sélectionnée"])
 		if not solo then

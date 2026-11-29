@@ -133,7 +133,8 @@ end
 -- Interface manette de Blizzard (WoW Forever, bêta) : quand un addon ferme ou ouvre lui-même une
 -- fenêtre de Blizzard (HideUIPanel, StaticPopup_Hide...), le gestionnaire de la manette appelle
 -- SetPreferredGamepadInteractTarget dans la chaîne de l'addon, et le jeu le bloque (« Polypode a
--- été bloqué... »). Ces fermetures automatiques sont donc sautées dans ce mode.
+-- été bloqué... »). Ces fermetures automatiques sont donc sautées dans ce mode. Même blocage à la
+-- fermeture d'un menu de Blizzard ouvert par l'addon : menus par P.ContextMenu (UI_Menu.lua).
 function P.IsGamepadUI()
 	if not (InputUtil and InputUtil.IsGamepadUIEnabled) then
 		return false

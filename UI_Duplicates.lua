@@ -151,7 +151,7 @@ function P.ShowMergeMenu(owner, key)
 	for _, other in ipairs(keys) do
 		hasOwn = hasOwn or other == own
 	end
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(L["Doublons possibles"])
 		for _, other in ipairs(keys) do
 			if other ~= key and other ~= own then

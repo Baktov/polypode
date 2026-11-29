@@ -392,8 +392,9 @@ window has its own bar) and restored at login.
 With Blizzard's **gamepad interface** turned on (WoW Forever), Shift + click, Alt + click and
 double-click are awkward with the gamepad cursor. In this mode **only**, **right-click** opens a
 **menu** gathering all the actions; left-click does not change, and tooltips show "Right-click:
-actions menu" instead of the modifier keys. With a mouse, everything stays as described
-elsewhere in this document.
+actions menu" instead of the modifier keys. This menu is a Polypode window (a submenu opens in
+its place, with a "Back" line): Blizzard's menu, opened by an addon, is blocked by the game in
+this mode. With a mouse, everything stays as described elsewhere in this document.
 
 | Right-click on | Menu |
 |---|---|

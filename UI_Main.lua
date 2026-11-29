@@ -240,7 +240,7 @@ local function AddAccountEntries(menu, key)
 end
 
 local function ShowAccountMenu(owner, key)
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(L["Compte WoW de %s"]:format(P.GetDisplayName(key)))
 		AddAccountEntries(root, key)
 	end)
@@ -315,7 +315,7 @@ end
 
 -- Personnage, en interface manette : actions d'équipe, compte WoW, suppression.
 local function ShowCharacterMenu(owner, key)
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(P.GetDisplayName(key, true))
 		if not P.IsSoloMode() then
 			local members = selectedTeam and P.GetTeamMembers(selectedTeam)
@@ -746,7 +746,7 @@ local NO_ACCOUNT_GROUP = "~none"
 
 -- En-tête de compte, en interface manette : replier / déplier, renommer.
 local function ShowAccountHeaderMenu(owner, data)
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(data.label)
 		root:CreateButton(data.collapsed and L["Déplier"] or L["Replier"], function()
 			P.charDb.collapsedAccounts[data.groupKey] = not data.collapsed or nil
@@ -1492,7 +1492,7 @@ end
 
 -- Équipe, en interface manette : sélection, barre flottante, renommage, suppression (confirmée).
 local function ShowTeamMenu(owner, teamName)
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(teamName)
 		if teamName == selectedTeam then
 			root:CreateButton(L["Désélectionner"], function()

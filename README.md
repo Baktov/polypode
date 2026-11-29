@@ -413,7 +413,9 @@ multibox a sa propre barre) et retrouvés à la connexion.
 Avec l'**interface manette de Blizzard** activée (WoW Forever), Maj + clic, Alt + clic et le
 double-clic sont malaisés au curseur de la manette. Dans ce mode **seulement**, le **clic droit**
 ouvre un **menu** qui regroupe toutes les actions ; le clic gauche ne change pas, et les
-infobulles indiquent « Clic droit : menu des actions » à la place des touches. À la souris, tout
+infobulles indiquent « Clic droit : menu des actions » à la place des touches. Ce menu est une
+fenêtre de Polypode (un sous-menu s'ouvre à sa place, avec une ligne « Retour ») : le menu de
+Blizzard, ouvert par un addon, est bloqué par le jeu dans ce mode. À la souris, tout
 reste comme décrit ailleurs dans ce document.
 
 | Clic droit sur | Menu |
@@ -707,6 +709,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.35.0` : interface manette de Blizzard (WoW Forever) : les menus du clic droit et les listes de choix de la petite fenêtre d'options sont désormais des fenêtres de Polypode ; le menu de Blizzard, ouvert par un addon, faisait bloquer le jeu à sa fermeture (« Polypode a été bloqué... », revenu à chaque fenêtre jusqu'au /reload, « Ignorer » sans effet). Un sous-menu s'ouvre à la place du menu, avec une ligne « Retour ». À la souris, rien ne change.
 `2.34.0` : chaque personnage garde son identifiant WoW (GUID) dans ses réglages par personnage, à la connexion : le **Lanceur Multibox** s'en sert pour présélectionner le bon personnage au lancement d'un client. Rien ne change en jeu.
 `2.33.0` : nouveaux défauts : thème **Automatique** (EllesmereUI ou ElvUI s'ils sont chargés sur le personnage, sinon le thème Polypode en style Chronique) et **boutons des modules en colonne** à gauche de la fenêtre (largeurs par défaut 600 / 500) ; repris une fois sur une installation existante (thème Polypode laissé par défaut → Automatique, boutons dans la barre de titre → colonne, largeurs restées à 720 / 620 → 600 / 500).
 `2.32.1` : fusion des fiches en double : la fiche du personnage joué n'est jamais fusionnée dans une autre (menu de l'icône) ; les modules reportent leurs données sur la fiche gardée (Data 2.16, Suivi 2.20, Map 1.14, Profil 3.12).

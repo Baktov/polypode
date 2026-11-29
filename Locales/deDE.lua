@@ -457,4 +457,6 @@ P.AddTranslations(P.L, "deDE", {
 	["Même personnage que %s ?"] = "Derselbe Charakter wie %s?",
 	["Fusion refusée à la connexion."] = "Zusammenführung beim Einloggen abgelehnt.",
 	["Clic : fusionner ces fiches"] = "Klick: diese Einträge zusammenführen",
+	-- UI_Menu.lua
+	["Retour"] = "Zurück",
 })

@@ -47,7 +47,12 @@ publique `P.*`, listée dans la section « Dépendances vers Polypode » de leur
 - Tout contenu de taille variable **défile** (`P.CreateScrollList` / `P.SetListData`).
 - **Interface manette** de Blizzard (`P.IsGamepadUI()`, Polypode 2.15.1, testée avant usage) : Maj / Alt +
   clic, double-clic et molette y sont malaisés. Toute action qui n'a que ces gestes reçoit, **dans ce mode
-  seulement**, un accès par simple clic : en général un menu au clic droit (`MenuUtil.CreateContextMenu`),
+  seulement**, un accès par simple clic : en général un menu au clic droit. **Jamais** `MenuUtil.CreateContextMenu` ni liste déroulante de Blizzard
+  (`WowStyle1DropdownTemplate`) ouverts par l'addon dans ce mode : leur fermeture fait bloquer
+  `SetPreferredGamepadInteractTarget` à la barre manette, puis à chaque fenêtre jusqu'au `/reload` (taint.log
+  du 2026-11-29). Passer par `P.ContextMenu(région, generator)` (Polypode 2.35, `P.CONTEXT_MENU`, UI_Menu.lua :
+  menu de Blizzard à la souris, fenêtre de Polypode à la manette, même description `root:CreateButton`...
+  ; repli `MenuUtil.CreateContextMenu` si absent),
   infobulle avec `P.GamepadMenuHint()` (« Clic droit : menu des actions ») à la place des touches. À la
   souris, rien ne change. Infobulle d'un bouton `P.AddTitleButton` qui suit le mode : `spec.tooltip` en
   fonction si `P.TITLE_TOOLTIP_FUNCTION` (Polypode 2.19), sinon liste fixe.

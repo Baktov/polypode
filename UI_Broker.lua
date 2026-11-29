@@ -150,7 +150,7 @@ local function ShowModulesMenu(owner, mouseButton)
 		return
 	end
 	local options = mouseButton == "RightButton"
-	MenuUtil.CreateContextMenu(owner, function(_, root)
+	P.ContextMenu(owner, function(_, root)
 		root:CreateTitle(options and L["Options d'un module"] or L["Ouvrir un module"])
 		local any = false
 		for _, spec in ipairs(ShownSpecs()) do
