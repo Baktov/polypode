@@ -190,7 +190,7 @@ pas livrer s'ajoute aux exclusions en tête du programme.
 Sur CurseForge, Polypode a **une seule page** : le fichier envoyé contient tous les modules.
 
 ```
-python Polypode\tools\publier_paquet.py           # Polypode-<date>.zip et .notes.md (dossier temporaire)
+python Polypode\tools\publier_paquet.py           # Polypode-<date>.zip, .notes.md et .notes.en.md (dossier temporaire)
 python Polypode\tools\publier_paquet.py --noter   # après l'envoi sur CurseForge
 ```
 
@@ -199,7 +199,9 @@ en tête du programme, avec les mêmes exclusions que `publier_version.py` : pub
 modules modifiés. En plus, seules les extensions de `ALLOWED_EXT` sont livrées (code, images, sons,
 polices, `.md`, `.txt` : les autres sont écartées et listées) et `tools/` de Polypode est écarté
 (`PACK_EXCLUDE_DIRS` : `import_bnet.py` reste dans la publication GitHub). `--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
-nouveautés du paquet suivant. Marche à suivre complète : `Publication/Curse/LISEZMOI.md`. Un
+nouveautés du paquet suivant. Le changelog CurseForge est en **anglais** : `.notes.en.md` (titres
+`## Title-enUS`), dont les lignes de version, reprises des README français et marquées `TO_TRANSLATE`,
+sont à traduire avant l'envoi. Marche à suivre complète : `Publication/Curse/LISEZMOI.md`. Un
 nouveau module s'ajoute à `MODULES` dans ce programme.
 
 ## Créer un nouveau module

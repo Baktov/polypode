@@ -6,7 +6,7 @@ Polypode_Map...). Chaque module garde son dépôt git et ses versions : le paque
 la **dernière version publiée sur GitHub** (étiquette v<version>), jamais les fichiers du disque ni
 un travail non publié. Publier donc d'abord les modules modifiés avec publier_version.py.
 
-    python tools/publier_paquet.py              # ZIP + notes de version, dans le dossier temporaire
+    python tools/publier_paquet.py              # ZIP + notes (français, et anglais à traduire), dossier temporaire
     python tools/publier_paquet.py --noter      # une fois le ZIP envoyé sur CurseForge : noter le paquet
 
 Version du paquet : la date du jour (2026.11.07 ; 2026.11.07.2 pour un deuxième paquet le même
@@ -98,26 +98,43 @@ def main():
     if skipped:
         print(f'Écartés (hors liste des extensions livrées) : {", ".join(skipped)}')
 
-    # Notes de version (champ « Changelog » du fichier sur CurseForge, éditeur Markdown).
-    lines = [f'**Polypode {version}**', '', '| Module | Version |', '| --- | --- |']
-    for name, (repo, tag) in modules.items():
-        title = toc_fields(repo, name, tag).get('Title', name)
-        mark = ' (nouveau / new)' if previous and old_versions.get(name) != tag[1:] else ''
-        lines.append(f'| {title} | {tag[1:]}{mark} |')
-    for name, (repo, tag) in modules.items():
-        since = old_versions.get(name)
-        if not previous or since == tag[1:]:  # premier paquet : le tableau suffit
-            continue
-        news = changes(repo, since, tag)
-        if news:
-            title = toc_fields(repo, name, tag).get('Title', name)
-            lines += ['', f'**{title}** ({f"depuis {since}" if since else "nouveau module"}) :', *news]
-    lines += ['', '*English: full version history in French in each module\'s README on GitHub.*']
-    notes = '\n'.join(lines) + '\n'
-    notes_path = os.path.join(args.dossier, f'Polypode-{version}.notes.md')
-    with open(notes_path, 'w', encoding='utf-8') as f:
-        f.write(notes)
-    print(f'ZIP : {dest}\nNotes : {notes_path}')
+    # Notes de version : en français (référence, pour soi) et en anglais (champ « Changelog » du
+    # fichier sur CurseForge, éditeur Markdown). Les lignes de version viennent des README français :
+    # dans les notes anglaises, elles restent à traduire avant l'envoi (repère TO_TRANSLATE).
+    notes_paths = []
+    for lang in ('fr', 'en'):
+        en = lang == 'en'
+        lines = [f'**Polypode {version}**', '', '| Module | Version |', '| --- | --- |']
+        for name, (repo, tag) in modules.items():
+            fields = toc_fields(repo, name, tag)
+            title = (fields.get('Title-enUS') if en else None) or fields.get('Title', name)
+            mark = (' (new)' if en else ' (nouveau)') if previous and old_versions.get(name) != tag[1:] else ''
+            lines.append(f'| {title} | {tag[1:]}{mark} |')
+        to_translate = False
+        for name, (repo, tag) in modules.items():
+            since = old_versions.get(name)
+            if not previous or since == tag[1:]:  # premier paquet : le tableau suffit
+                continue
+            news = changes(repo, since, tag)
+            if news:
+                fields = toc_fields(repo, name, tag)
+                title = (fields.get('Title-enUS') if en else None) or fields.get('Title', name)
+                if en:
+                    head = f'**{title}** ({f"since {since}" if since else "new module"}):'
+                    news = [f'{line} TO_TRANSLATE' for line in news]
+                    to_translate = True
+                else:
+                    head = f'**{title}** ({f"depuis {since}" if since else "nouveau module"}) :'
+                lines += ['', head, *news]
+        lines += ['', '*Full version history (in French) in each module\'s README on GitHub.*' if en
+                  else '*Historique complet des versions dans le README de chaque module, sur GitHub.*']
+        path = os.path.join(args.dossier, f'Polypode-{version}.notes{".en" if en else ""}.md')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+        notes_paths.append(path)
+    print(f'ZIP : {dest}\nNotes : {notes_paths[0]}\nNotes CurseForge (anglais) : {notes_paths[1]}')
+    if to_translate:
+        print('À faire avant l\'envoi : traduire en anglais les lignes marquées TO_TRANSLATE des notes anglaises.')
 
     if args.noter:
         with open(MANIFEST, 'w', encoding='utf-8', newline='\n') as f:
