@@ -709,6 +709,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.35.1` : WoW Forever, royaume vide : à la connexion, un personnage dont le royaume arrive vide n'est plus retiré de la liste (avec ses données dans les modules) quand on se connecte sur un autre ; il est fusionné dans sa fiche au royaume connu s'il en a une, sinon gardé. Un personnage créé depuis la mise à jour du jeu perdait ainsi ses profils (sauvegarde de Polypode Profil disparue).
+
 `2.35.0` : interface manette de Blizzard (WoW Forever) : les menus du clic droit et les listes de choix de la petite fenêtre d'options sont désormais des fenêtres de Polypode ; le menu de Blizzard, ouvert par un addon, faisait bloquer le jeu à sa fermeture (« Polypode a été bloqué... », revenu à chaque fenêtre jusqu'au /reload, « Ignorer » sans effet). Un sous-menu s'ouvre à la place du menu, avec une ligne « Retour ». À la souris, rien ne change.
 `2.34.0` : chaque personnage garde son identifiant WoW (GUID) dans ses réglages par personnage, à la connexion : le **Lanceur Multibox** s'en sert pour présélectionner le bon personnage au lancement d'un client. Rien ne change en jeu.
 `2.33.0` : nouveaux défauts : thème **Automatique** (EllesmereUI ou ElvUI s'ils sont chargés sur le personnage, sinon le thème Polypode en style Chronique) et **boutons des modules en colonne** à gauche de la fenêtre (largeurs par défaut 600 / 500) ; repris une fois sur une installation existante (thème Polypode laissé par défaut → Automatique, boutons dans la barre de titre → colonne, largeurs restées à 720 / 620 → 600 / 500).

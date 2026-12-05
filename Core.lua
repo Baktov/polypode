@@ -766,22 +766,6 @@ local function RemoveCharacterData(key, fromSync)
 	end
 end
 
--- Retire les fiches au royaume vide (doublons « Prénom- », voir KnownRealm), avec les données
--- des modules, sauf la nôtre si notre royaume reste introuvable. Appelée à la connexion.
-function P.RemoveEmptyRealmCharacters()
-	local own = P.GetCharKey()
-	local keys = {}
-	for key, entry in pairs(P.db.roster) do
-		if entry.realm == "" and not entry.removed and key ~= own then
-			keys[#keys + 1] = key
-		end
-	end
-	for _, key in ipairs(keys) do
-		P.RemoveCharacter(key)
-		P.Debug("Doublon au royaume vide retiré : " .. key)
-	end
-end
-
 function P.RemoveCharacter(key)
 	local entry = P.GetCharacter(key)
 	if not entry then
@@ -893,6 +877,33 @@ function P.MergeManualDuplicates(key)
 			end
 			P.RemoveCharacter(otherKey)
 			P.Debug("Doublon " .. otherKey .. " remplacé par " .. key)
+		end
+	end
+end
+
+-- Fiches au royaume vide (doublons « Prénom- », voir KnownRealm), à la connexion : une fiche qui a
+-- un double au royaume connu (même personnage, SamePerson) y est fusionnée par P.MergeCharacters
+-- (places d'équipe reprises, données des modules reportées par leur merge, rien d'effacé). Sans
+-- double, elle est gardée : c'est alors le seul nom connu du personnage (créé depuis la mise à jour
+-- du jeu, royaume toujours vide), et la retirer effaçait ses données dans les modules (2.35.1 :
+-- sauvegarde de Polypode Profil perdue à la connexion d'un autre personnage). Jamais la nôtre.
+function P.RemoveEmptyRealmCharacters()
+	local own = P.GetCharKey()
+	local keys = {}
+	for key, entry in pairs(P.db.roster) do
+		if entry.realm == "" and not entry.removed and key ~= own then
+			keys[#keys + 1] = key
+		end
+	end
+	for _, key in ipairs(keys) do
+		local entry = P.GetCharacter(key)
+		for otherKey, other in pairs(P.GetRoster()) do
+			if entry and otherKey ~= key and other.realm and other.realm ~= "" and SamePerson(entry, other) then
+				if P.MergeCharacters(otherKey, key) then
+					P.Debug("Doublon au royaume vide fusionné : " .. key .. " dans " .. otherKey)
+				end
+				break
+			end
 		end
 	end
 end
