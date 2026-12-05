@@ -144,6 +144,10 @@ Lire **son** `CLAUDE.md` (architecture, dépendances, procédures propres), en p
 
 ## Après chaque modification d'un module
 
+Une **nouvelle table de SavedVariables** ou une nouvelle clé de **données** (pas un réglage) dans un
+module : la reporter dans `SOURCES` de `Polypode_Profil/Reglages.lua` (genre « Polypode (et ses addons) »,
+qui capture les positions et options de tous les modules sans leurs données).
+
 Dans **son** dépôt, sans attendre qu'on le demande :
 
 1. **Version** : incrémenter `## Version` du `.toc` (correctif : 3e chiffre ; fonctionnalité :

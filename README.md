@@ -471,7 +471,7 @@ Polypode Suivi ; il peut être désactivé (il ne fait plus que le rappeler).
   chaque jour, graphique de leur évolution au survol ; export des mois anciens vers une
   archive (à installer sur chaque personnage, avec Polypode Histoire Archive).
 - **Polypode Profil** (https://github.com/Baktov/polypode-profil) : bouton **Profils** et
-  `/poly profil`, bibliothèque des chaînes d'export du mode Édition, des talents, de la transmogrification, des titres, des ensembles d'équipement, des macros, des barres d'action, des options de WoW, des raccourcis, des fenêtres de discussion, de la liste des addons et des addons
+  `/poly profil`, positions des fenêtres et options de Polypode et de ses modules, et bibliothèque des chaînes d'export du mode Édition, des talents, de la transmogrification, des titres, des ensembles d'équipement, des macros, des barres d'action, des options de WoW, des raccourcis, des fenêtres de discussion, de la liste des addons et des addons
   (EllesmereUI, ElvUI, Baganator, MySlots, Simple Addon Manager...), communes à tous vos personnages et échangées entre
   vos clients connectés.
 - **Polypode Map** (https://github.com/Baktov/polypode-map) : bouton **Map** et `/poly map`,
