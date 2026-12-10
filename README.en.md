@@ -57,10 +57,10 @@ itself.
   roster knows every character, whatever the login order. Polypode also announces itself to the
   group whenever it grows: grouping a character already logged in is enough for it to receive the
   teams.
-- **Without a group, dedicated channel or shared guild**, Polypode **whispers** its announcement to
-  the known characters of your accounts (the 12 most recently seen, not yet seen online), at login
-  and when the window opens (at most once per minute): your clients find each other without
-  waiting to be grouped.
+- In addition, Polypode **whispers** its announcement to the known characters of your accounts (the
+  12 most recently seen, not yet seen online), at login, when the window opens (at most once per
+  minute) and on click on the sync light: your clients find each other without waiting to be
+  grouped, even if some have a dedicated channel and others don't.
 - **Dedicated channel** (optional): the simplest is still to group your characters at first login
   (or to share a guild), with nothing to set. The dedicated channel is for the other cases: several
   WoW or Battle.net accounts, characters with no shared guild, not grouped yet. It is a channel name
@@ -68,7 +68,9 @@ itself.
   the options panel. Each client joins it automatically (5 seconds after login, so as not to take the
   General channel's number) without showing it in the chat. It acts as a shared guild for login
   announcements: your Polypodes find each other even with no shared guild or group, and it takes
-  priority over raid, group and guild. The choice is shared with your other logged-in Polypodes.
+  priority over raid, group and guild. Confirm with Enter or by clicking elsewhere. The choice is
+  shared with your other logged-in Polypodes on the same Battle.net account (another Battle.net
+  account cannot change your channel: type it on each).
   Name: no space or ":", not starting with a digit, 31 characters at most; empty to disable.
 - **Only your characters are recognized**: each announcement carries a team token derived from your
   BattleTag (hashed, never sent in clear). Other guild players using Polypode are ignored.

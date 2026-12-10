@@ -891,16 +891,32 @@ P.IsCharacterConnected = IsConnected
 function P.SetupChannelInput(editBox)
 	editBox:SetAutoFocus(false)
 	editBox:SetMaxLetters(31)
-	editBox:SetScript("OnEnterPressed", function(self)
+	-- Enregistre la saisie si elle a changé ; renvoie faux (message rouge) si elle est invalide.
+	local function Submit(self)
+		if strtrim(self:GetText() or "") == P.GetSyncChannelName() then
+			return true
+		end
 		local ok, err = P.SetSyncChannel(self:GetText())
-		if ok then
-			local name = P.GetSyncChannelName()
-			UIErrorsFrame:AddMessage(name == "" and L["Canal dédié désactivé."]
-				or L["Canal dédié : %s."]:format(name), 1, 0.82, 0)
-			self:ClearFocus()
-			P.RefreshUI()
-		else
+		if not ok then
 			UIErrorsFrame:AddMessage(err, 1, 0.1, 0.1)
+			return false
+		end
+		local name = P.GetSyncChannelName()
+		UIErrorsFrame:AddMessage(name == "" and L["Canal dédié désactivé."]
+			or L["Canal dédié : %s."]:format(name), 1, 0.82, 0)
+		P.RefreshUI()
+		return true
+	end
+	editBox:SetScript("OnEnterPressed", function(self)
+		if Submit(self) then
+			self:ClearFocus()
+		end
+	end)
+	-- Clic ailleurs (2.37.1) : la saisie est enregistrée aussi, sinon elle était perdue sans
+	-- message ; invalide, le champ reprend le canal enregistré.
+	editBox:SetScript("OnEditFocusLost", function(self)
+		if not Submit(self) then
+			self:SetText(P.GetSyncChannelName())
 		end
 	end)
 	editBox:SetScript("OnEscapePressed", function(self)
@@ -919,8 +935,8 @@ function P.SetupChannelInput(editBox)
 			.. "discussion commun à vos comptes, rejoint automatiquement et invisible dans le chat, "
 			.. "où vos Polypode se trouvent dès la connexion."], 1, 1, 1, true)
 		GameTooltip:AddLine(" ")
-		GameTooltip:AddLine(L["Entrée pour valider, vide pour désactiver. Partagé avec vos autres "
-			.. "Polypode connectés."], 0.8, 0.8, 0.8, true)
+		GameTooltip:AddLine(L["Entrée (ou clic ailleurs) pour valider, vide pour désactiver. Partagé "
+			.. "avec vos autres Polypode connectés du même compte Battle.net."], 0.8, 0.8, 0.8, true)
 		P.ShowTooltip()
 	end)
 	editBox:SetScript("OnLeave", GameTooltip_Hide)
@@ -1109,8 +1125,8 @@ local function SyncTooltip(self)
 		GameTooltip:AddLine("  " .. name, 1, 1, 1)
 	end
 	if state == "alone" then
-		GameTooltip:AddLine(L["Sans canal dédié, groupe ni guilde commune, Polypode chuchote aux personnages "
-			.. "connus de vos comptes à la connexion et à l'ouverture de cette fenêtre (une fois par minute). "
+		GameTooltip:AddLine(L["Polypode chuchote aussi aux personnages connus de vos comptes pas encore vus "
+			.. "connectés, à la connexion et à l'ouverture de cette fenêtre (une fois par minute). "
 			.. "Un canal dédié commun les trouve toujours."], 0.7, 0.7, 0.7, true)
 	end
 	GameTooltip:AddLine(L["Clic : chercher les autres clients maintenant."], 1, 1, 1, true)
@@ -1831,9 +1847,9 @@ function P.BuildUI()
 		Section(L["Découverte"], {
 			L["Votre personnage, à chaque connexion."],
 			L["Vos autres personnages qui ont Polypode, dès qu'ils s'annoncent : sur le canal dédié s'il existe, "
-				.. "sinon au raid, au groupe ou à la guilde, et chaque fois que le groupe s'agrandit. Sans aucun "
-				.. "de ces canaux, l'annonce est chuchotée aux personnages connus de vos comptes (à la connexion "
-				.. "et à l'ouverture de cette fenêtre)."],
+				.. "sinon au raid, au groupe ou à la guilde, et chaque fois que le groupe s'agrandit. L'annonce "
+				.. "est aussi chuchotée aux personnages connus de vos comptes pas encore vus connectés (à la "
+				.. "connexion, à l'ouverture de cette fenêtre et au clic sur le voyant de synchro)."],
 			L["Les autres comptes Battle.net que vous avez autorisés (demande au premier message sur le canal "
 				.. "dédié)."],
 			L["« Ajouter la cible » : le joueur ciblé, même sans Polypode."],

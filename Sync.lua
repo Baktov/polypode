@@ -106,7 +106,7 @@ end
 function P.JoinSyncChannelLater()
 	C_Timer.After(CHANNEL_JOIN_DELAY, function()
 		P.ApplySyncChannel()
-		-- Ni canal dédié, ni groupe, ni guilde : découverte par chuchotement (Sync.lua).
+		-- Découverte par chuchotement des clients qui ne sont pas sur notre canal (Sync.lua).
 		C_Timer.After(CHANNEL_HELLO_DELAY + 1, function()
 			P.DiscoverPeers()
 		end)
@@ -257,10 +257,11 @@ function P.SayHello(kind, channel, target)
 		UnitName("player"), P.GetPlayerRealm(), class, level, surname or ""), channel, target)
 end
 
--- DÉCOUVERTE PAR CHUCHOTEMENT : sans canal dédié, groupe ni guilde (GetBroadcastChannel nil),
--- l'annonce de connexion ne part nulle part et les clients ne se trouvent qu'une fois groupés.
--- HELLO est alors chuchoté aux personnages de nos comptes (token autorisé) pas encore vus
--- connectés, les plus récemment vus d'abord (DISCOVERY_MAX au plus) ; l'erreur « hors ligne »
+-- DÉCOUVERTE PAR CHUCHOTEMENT : l'annonce de connexion ne part que sur un canal (dédié, raid,
+-- groupe, guilde) ; un client sans canal, ou sur un autre, ne l'entend pas. HELLO est donc aussi
+-- chuchoté (2.37.1 : même avec un canal d'annonce ; avant, seulement sans canal, et un client avec
+-- canal et un client sans canal ne se trouvaient pas) aux personnages de nos comptes (token
+-- autorisé) pas encore vus connectés, les plus récemment vus d'abord (DISCOVERY_MAX au plus) ; l'erreur « hors ligne »
 -- est masquée (recentWhispers). À la connexion, à l'ouverture de la fenêtre (une fois par
 -- DISCOVERY_INTERVAL) et au clic sur le voyant de synchro (force).
 local DISCOVERY_MAX = 12
@@ -268,7 +269,7 @@ local DISCOVERY_INTERVAL = 60 -- secondes
 local lastDiscovery
 
 function P.DiscoverPeers(force)
-	if GetBroadcastChannel() or not P.GetTeamToken() then
+	if not P.GetTeamToken() then
 		return false
 	end
 	local now = GetTime()
@@ -295,13 +296,12 @@ function P.DiscoverPeers(force)
 end
 
 -- Cherche les autres clients maintenant (clic sur le voyant) : annonce habituelle s'il y a un
--- canal d'annonce, sinon découverte par chuchotement.
+-- canal d'annonce, et découverte par chuchotement.
 function P.FindPeers()
 	if GetBroadcastChannel() then
 		P.SayHello("HELLO")
-	else
-		P.DiscoverPeers(true)
 	end
+	P.DiscoverPeers(true)
 end
 
 -- État de la synchro (voyant de la fenêtre) : files d'envoi (core = cœur : annonces, roster,

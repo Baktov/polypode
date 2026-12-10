@@ -239,12 +239,12 @@ Messages existants :
   `PLAYER_LOGIN`, à l'adhésion au canal dédié et au groupe/raid quand il s'agrandit (`P.OnGroupRosterHello`,
   sur `GROUP_ROSTER_UPDATE`, différé 2 s) : sans canal dédié ni guilde, un personnage groupé après sa
   connexion n'aurait jamais reçu d'annonce, donc ni roster ni équipes. **Découverte par chuchotement**
-  (2.15.0, `P.DiscoverPeers(force)`) : sans canal d'annonce (`GetBroadcastChannel` nil : ni canal dédié,
-  ni groupe, ni guilde), `HELLO` est chuchoté (`P.SayHello(kind, "WHISPER", cible)`) aux personnages du
+  (2.15.0, `P.DiscoverPeers(force)` ; 2.37.1 : même avec un canal d'annonce, sinon un client avec canal
+  dédié et un client sans canal ne se trouvaient pas), `HELLO` est chuchoté (`P.SayHello(kind, "WHISPER", cible)`) aux personnages du
   roster à token autorisé pas encore dans `onlineChars` (les `DISCOVERY_MAX` = 12 plus récents par
   `lastSeen`), 2 s après l'adhésion au canal à la connexion (`P.JoinSyncChannelLater`), à l'ouverture de
   la fenêtre (une fois par `DISCOVERY_INTERVAL` = 60 s) et au clic sur le voyant (`P.FindPeers` : HELLO
-  habituel s'il y a un canal d'annonce). Un HELLO chuchoté reçoit un HI chuchoté à l'expéditeur.
+  habituel s'il y a un canal d'annonce, plus la découverte). Un HELLO chuchoté reçoit un HI chuchoté à l'expéditeur.
   **Voyant de synchro** (UI_Main.lua, `ui.syncStatus` après « Solo », premier ancrage des boutons de
   gauche) : `P.GetSyncStatus()` = { `core`, `bulk` (tailles des files), `lastSent`, `lastReceived`
   (`GetTime()`, messages de nos comptes seulement), `peers` (`onlineChars` triés) } ; état `busy` (file

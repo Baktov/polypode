@@ -55,10 +55,10 @@ annoncé.
   répondent en s'annonçant à leur tour : chaque roster connaît tous les personnages,
   quel que soit l'ordre de connexion. Polypode s'annonce aussi au groupe chaque fois qu'il
   s'agrandit : grouper un personnage déjà connecté suffit pour qu'il reçoive les équipes.
-- **Sans groupe, canal dédié ni guilde commune**, Polypode **chuchote** son annonce aux
-  personnages connus de vos comptes (les 12 plus récemment vus, pas encore vus connectés), à la
-  connexion et à l'ouverture de la fenêtre (une fois par minute au plus) : vos clients se trouvent
-  sans attendre d'être groupés.
+- En plus, Polypode **chuchote** son annonce aux personnages connus de vos comptes (les 12 plus
+  récemment vus, pas encore vus connectés), à la connexion, à l'ouverture de la fenêtre (une fois
+  par minute au plus) et au clic sur le voyant de synchro : vos clients se trouvent sans attendre
+  d'être groupés, même si certains ont un canal dédié et d'autres non.
 - **Canal dédié** (optionnel) : le plus simple reste de grouper vos personnages à la première
   connexion (ou d'avoir une guilde commune), sans rien régler. Le canal dédié sert dans les autres
   cas : plusieurs comptes WoW ou Battle.net, personnages sans guilde commune, pas encore groupés.
@@ -67,8 +67,9 @@ annoncé.
   rejoint automatiquement (5 secondes après la connexion, pour ne pas prendre le numéro du canal
   Général) sans l'afficher dans le chat. Il joue le rôle d'une guilde commune pour les annonces
   de connexion : vos Polypode se trouvent même sans guilde commune ni groupe, et il est
-  prioritaire sur le raid, le groupe et la guilde. Le choix est partagé avec vos autres Polypode
-  connectés. Nom : sans espace ni « : », ne commençant pas par un chiffre, 31 caractères au
+  prioritaire sur le raid, le groupe et la guilde. Valider par Entrée ou en cliquant ailleurs. Le
+  choix est partagé avec vos autres Polypode connectés du même compte Battle.net (un autre compte
+  Battle.net ne peut pas changer votre canal : le saisir sur chacun). Nom : sans espace ni « : », ne commençant pas par un chiffre, 31 caractères au
   plus ; vide pour désactiver.
 - **Seuls vos personnages sont reconnus** : chaque annonce porte un token d'équipe tiré
   de votre BattleTag (haché, jamais envoyé en clair). Les autres joueurs de la guilde
@@ -715,6 +716,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 ---
 
 ## Version
+
+`2.37.1` : synchro : l'annonce est chuchotée aux personnages de vos comptes même quand le client a un canal dédié, un groupe ou une guilde (avant, un client avec canal et un client sans canal ne se trouvaient pas) ; le canal saisi dans la fenêtre ou les options est enregistré aussi en cliquant ailleurs, plus seulement par Entrée.
 
 `2.37.0` : option **Taille de la police du thème Polypode** (sous la police, 80 à 120 %, défaut 100 %) : tous les textes des fenêtres de Polypode et de ses modules grandissent ou rapetissent dans la même proportion, appliquée tout de suite ; grisée hors thème Polypode.
 `2.36.2` : options **Style du thème Polypode**, **Police du thème Polypode** et **Style Plat : couleur par module** grisées (panneau d'options et petite fenêtre du clic droit) quand le thème de la session n'est pas Polypode (thème Automatique avec EllesmereUI ou ElvUI chargé, natif...) : elles y étaient sans effet. Leur description dit pourquoi.
