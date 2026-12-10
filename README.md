@@ -182,7 +182,10 @@ côte à côte :
   bien relevé, aussi sur WoW Forever et pour un autre royaume ; si le personnage ajouté a Polypode,
   sa propre annonce remplace l'ajout (places dans les équipes reprises, sans doublon).
   Quand une équipe est sélectionnée : **clic droit** sur un personnage l'ajoute à l'équipe,
-  **clic gauche** l'en retire, après confirmation ; les membres de l'équipe sont surlignés en doré. Une infobulle au survol donne le nom du personnage, rappelle ces actions, puis liste les équipes dont il fait déjà partie (l'équipe sélectionnée en vert).
+  **clic gauche** l'en retire, après confirmation. Si l'équipe a déjà un leader, le clic droit
+  demande d'abord : **Ajouter** à cette équipe, ou **Nouvelle équipe** (le curseur va dans « Nom de
+  l'équipe », le bouton « Créer » clignote en rouge, et le personnage sera membre de l'équipe créée,
+  avec vous pour leader). Les membres de l'équipe sont surlignés en doré. Une infobulle au survol donne le nom du personnage, rappelle ces actions, puis liste les équipes dont il fait déjà partie (l'équipe sélectionnée en vert).
   **Maj + clic** sur un personnage le **supprime** de Polypode, après une confirmation qui liste
   ce qui part avec lui : ses équipes, son compte WoW nommé et les données des addons compagnons
   (relevés de Polypode Data et Polypode Suivi, profils de Polypode Profil rangés sous lui). La
@@ -716,6 +719,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 ---
 
 ## Version
+
+`2.38.0` : « Personnages disponibles » : le clic droit pour ajouter un personnage à une équipe qui a déjà un leader demande s'il faut l'y ajouter ou créer une nouvelle équipe (curseur dans « Nom de l'équipe », bouton « Créer » qui clignote en rouge ; le personnage rejoint l'équipe créée).
 
 `2.37.2` : groupage automatique : un membre tout juste ajouté à l'équipe accepte l'invitation du leader même si elle arrive avant l'équipe (il l'attend jusqu'à 10 secondes) ; « Inviter l'équipe » envoie l'équipe avant les invitations.
 

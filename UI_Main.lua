@@ -221,6 +221,87 @@ local function ConfirmRemoveMember(teamName, key)
 		{ team = teamName, key = key })
 end
 
+-- AJOUT À UNE ÉQUIPE QUI A DÉJÀ UN LEADER (2.38.0) : clic droit sur un personnage qui n'en est
+-- pas membre. On demande s'il faut l'y ajouter ou créer une nouvelle équipe : dans ce cas, le
+-- curseur va dans « Nom de l'équipe », le bouton « Créer » clignote en rouge, et le personnage
+-- sera ajouté à l'équipe créée (pendingNewTeamMember, lu par SubmitTeam de BuildUI).
+local ADD_MEMBER_POPUP = "POLYPODE_ADD_MEMBER"
+local CREATE_FLASH_TIME = 4 -- secondes de clignotement du bouton « Créer »
+local pendingNewTeamMember
+
+-- Fait clignoter en rouge le bouton « Créer » (voile posé par BuildUI) pendant CREATE_FLASH_TIME.
+local function FlashCreateButton()
+	local flash = ui.teamCreateFlash
+	if not flash then
+		return
+	end
+	flash:Show()
+	flash.anim:Stop()
+	flash.anim:Play()
+	flash.token = (flash.token or 0) + 1
+	local token = flash.token
+	C_Timer.After(CREATE_FLASH_TIME, function()
+		if flash.token == token then
+			flash.anim:Stop()
+			flash:Hide()
+		end
+	end)
+end
+
+local function StopCreateFlash()
+	local flash = ui.teamCreateFlash
+	if flash then
+		flash.token = (flash.token or 0) + 1
+		flash.anim:Stop()
+		flash:Hide()
+	end
+end
+
+-- Choix « Nouvelle équipe » : saisie du nom, bouton « Créer » qui clignote.
+local function PromptNewTeam(key)
+	pendingNewTeamMember = key
+	if ui.teamInput then
+		ui.teamInput:SetFocus()
+	end
+	FlashCreateButton()
+end
+
+P.OnLanguageApplied(function()
+	StaticPopupDialogs[ADD_MEMBER_POPUP] = {
+		text = "%s", -- phrase complète formatée par AddMemberOrAsk (trois valeurs)
+		button1 = L["Ajouter"],
+		button2 = L["Nouvelle équipe"],
+		OnAccept = function(_, data)
+			P.AddTeamMember(data.team, data.key)
+			P.RefreshUI()
+		end,
+		OnCancel = function(_, data, reason)
+			if reason == "clicked" and data then -- « Nouvelle équipe » (Échap : rien)
+				PromptNewTeam(data.key)
+			end
+		end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		preferredIndex = 3,
+	}
+end)
+
+-- Clic droit d'ajout : direct si l'équipe n'a pas de leader ou si key en est déjà membre, sinon
+-- demande (ADD_MEMBER_POPUP).
+local function AddMemberOrAsk(teamName, key)
+	local members = P.GetTeamMembers(teamName)
+	local leader = P.GetTeamLeader(teamName)
+	if not leader or (members and members[key]) then
+		P.AddTeamMember(teamName, key)
+		P.RefreshUI()
+		return
+	end
+	local question = L["%s n'est pas dans l'équipe « %s » (leader : %s).|n|nL'ajouter à cette équipe, ou créer une nouvelle équipe ?"]
+		:format(P.GetDisplayName(key, true), teamName, P.GetDisplayName(leader))
+	StaticPopup_Show(ADD_MEMBER_POPUP, question, nil, { team = teamName, key = key })
+end
+
 -- Choix du compte WoW de key, ajoutés à un menu (racine, ou sous-menu du menu manette).
 local function AddAccountEntries(menu, key)
 	local function IsCurrent(label)
@@ -1972,8 +2053,7 @@ function P.BuildUI()
 			end
 			-- Clic droit = ajouter (comme la création d'équipe au clic droit), clic gauche = retirer.
 			if mouseButton == "RightButton" then
-				P.AddTeamMember(selectedTeam, data.key)
-				P.RefreshUI()
+				AddMemberOrAsk(selectedTeam, data.key)
 			else
 				ConfirmRemoveMember(selectedTeam, data.key)
 			end
@@ -2104,12 +2184,31 @@ function P.BuildUI()
 		teamInput.Instructions:SetText(L["Nom de l'équipe"])
 	end
 
+	-- Voile rouge clignotant du bouton « Créer » (FlashCreateButton), au-dessus de son skin.
+	local createFlash = CreateFrame("Frame", nil, createBtn)
+	createFlash:SetAllPoints()
+	createFlash:SetFrameLevel(createBtn:GetFrameLevel() + 5)
+	createFlash:EnableMouse(false)
+	local flashTexture = createFlash:CreateTexture(nil, "OVERLAY")
+	flashTexture:SetAllPoints()
+	flashTexture:SetColorTexture(1, 0.1, 0.1, 0.55)
+	createFlash.anim = createFlash:CreateAnimationGroup()
+	createFlash.anim:SetLooping("BOUNCE")
+	local fade = createFlash.anim:CreateAnimation("Alpha")
+	fade:SetFromAlpha(0.15)
+	fade:SetToAlpha(1)
+	fade:SetDuration(0.4)
+	createFlash:Hide()
+	ui.teamCreateFlash = createFlash
+
 	-- Valide la saisie (Entrée ou bouton) : crée l'équipe, ou affiche l'erreur à l'écran. Hors mode
 	-- solo, le personnage qui la crée en devient membre et leader (confort : il peut s'en retirer).
+	-- Choix « Nouvelle équipe » (AddMemberOrAsk) : le personnage cliqué en devient membre aussi.
 	local function SubmitTeam()
 		local ok, result = P.CreateTeam(teamInput:GetText())
 		if ok then
 			teamInput:SetText("")
+			StopCreateFlash()
 			local key = P.GetCharKey()
 			if not P.IsSoloMode() and P.GetCharacter(key) then
 				P.AddTeamMember(result, key)
@@ -2117,13 +2216,22 @@ function P.BuildUI()
 				UIErrorsFrame:AddMessage(L["Équipe « %s » créée, leader : %s."]:format(result, P.GetDisplayName(key)),
 					1, 0.82, 0)
 			end
+			local pending = pendingNewTeamMember
+			pendingNewTeamMember = nil
+			if pending and pending ~= key and P.GetCharacter(pending) and not P.IsSoloMode() then
+				P.AddTeamMember(result, pending)
+			end
 			P.RefreshUI()
 		else
 			UIErrorsFrame:AddMessage(result, 1, 0.1, 0.1)
 		end
 	end
 	teamInput:SetScript("OnEnterPressed", SubmitTeam)
-	teamInput:SetScript("OnEscapePressed", teamInput.ClearFocus)
+	teamInput:SetScript("OnEscapePressed", function(self)
+		pendingNewTeamMember = nil
+		StopCreateFlash()
+		self:ClearFocus()
+	end)
 	createBtn:SetScript("OnClick", SubmitTeam)
 
 	-- Clic gauche : sélectionne l'équipe ; clic droit : désélectionne (plus aucune équipe) ;

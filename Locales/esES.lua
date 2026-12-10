@@ -235,6 +235,10 @@ P.AddTranslations(P.L, "esES", {
 	["Le personnage joué ne peut pas être supprimé."] = "El personaje en juego no se puede eliminar.",
 	["Seront aussi supprimés :"] = "También se eliminarán:",
 	["Retirer %s de l'équipe « %s » ?"] = "¿Quitar a %s del equipo «%s»?",
+	-- UI_Main.lua : ajout à une équipe qui a déjà un leader (2.38.0)
+	["%s n'est pas dans l'équipe « %s » (leader : %s).|n|nL'ajouter à cette équipe, ou créer une nouvelle équipe ?"] = "%s no está en el equipo «%s» (líder: %s).|n|n¿Añadirlo a este equipo o crear un equipo nuevo?",
+	["Ajouter"] = "Añadir",
+	["Nouvelle équipe"] = "Nuevo equipo",
 	["Retirer"] = "Quitar",
 	["(c'est le leader : l'équipe n'aura plus de leader)"] = "(es el líder: el equipo se quedará sin líder)",
 	["Compte WoW de %s"] = "Cuenta de WoW de %s",
