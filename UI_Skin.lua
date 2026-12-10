@@ -667,6 +667,47 @@ local function SwapFonts(frame)
 	end
 end
 
+-- Redessine les textes d'un cadre et de ses enfants qui utilisent un objet de Polypode : WoW ne
+-- redessine pas un texte quand son objet de police change, seulement quand on le lui redonne. On passe
+-- donc par l'objet du jeu copié puis on revient au nôtre (couleur gardée). Cadre protégé sauté en combat.
+local function RedrawFonts(frame)
+	if frame.IsProtected and frame:IsProtected() and InCombatLockdown() then
+		return
+	end
+	local function Redraw(region)
+		local font = region:GetFontObject()
+		local base = font and fontObjects[font]
+		if base then
+			local r, g, b, a = region:GetTextColor()
+			region:SetFontObject(base)
+			region:SetFontObject(font)
+			region:SetTextColor(r, g, b, a)
+		end
+	end
+	local objectType = frame:GetObjectType()
+	if objectType == "EditBox" then
+		Redraw(frame)
+	end
+	if frame.GetNormalFontObject then
+		for _, kind in ipairs({ "Normal", "Highlight", "Disabled" }) do
+			local font = frame["Get" .. kind .. "FontObject"](frame)
+			local base = font and fontObjects[font]
+			if base then
+				frame["Set" .. kind .. "FontObject"](frame, base)
+				frame["Set" .. kind .. "FontObject"](frame, font)
+			end
+		end
+	end
+	for _, region in ipairs({ frame:GetRegions() }) do
+		if region:GetObjectType() == "FontString" then
+			Redraw(region)
+		end
+	end
+	for _, child in ipairs({ frame:GetChildren() }) do
+		RedrawFonts(child)
+	end
+end
+
 local function Skin(kind, widget, moduleKey)
 	local data = skinned[widget]
 	if not data then
@@ -721,7 +762,19 @@ end
 function P.SetThemeFont(value)
 	P.db.themeFont = P.THEME_FONTS[value] and value or "jeu"
 	P.RefreshThemeFonts()
+	if ActiveTheme() ~= "polypode" then
+		return
+	end
+	-- textes déjà affichés redessinés tout de suite (fenêtres, barre flottante, petites fenêtres)
+	for widget, data in pairs(skinned) do
+		if data.kind == "frame" then
+			RedrawFonts(widget)
+		end
+	end
 	P.ApplyTheme()
+	if P.RefreshUI then
+		P.RefreshUI() -- largeurs mesurées et listes recalculées avec la nouvelle police
+	end
 end
 
 -- Couleur d'un jeton du style courant (bg, bar, border, inner, title, text, muted, accent, button,

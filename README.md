@@ -715,6 +715,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.36.1` : **Police du thème Polypode** : le changement de police s'applique vraiment tout de suite aux fenêtres déjà ouvertes (il fallait les fermer et les rouvrir, ou `/reload`).
 `2.36.0` : option **Police du thème Polypode** (Options > AddOns > Polypode, sous le style) : police du jeu (défaut), Alegreya Sans, Arial Narrow ou Fira Sans Light, plus fines, appliquée tout de suite à toutes les fenêtres de Polypode et de ses modules, avec le thème Polypode. Les modules passent leurs textes par `P.Font`.
 
 `2.35.1` : WoW Forever, royaume vide : à la connexion, un personnage dont le royaume arrive vide n'est plus retiré de la liste (avec ses données dans les modules) quand on se connecte sur un autre ; il est fusionné dans sa fiche au royaume connu s'il en a une, sinon gardé. Un personnage créé depuis la mise à jour du jeu perdait ainsi ses profils (sauvegarde de Polypode Profil disparue).
