@@ -174,10 +174,11 @@ the other clients right away. Three frames side by side:
   with your other logged-in Polypodes. The target's realm is read correctly, also on WoW Forever and
   for another realm; if the added character has Polypode, its own announcement replaces the
   addition (team places kept, no duplicate).
-  When a team is selected: **right-click** on a character adds it to the team, **left-click**
-  removes it, after confirmation. If the team already has a leader, right-click first asks: **Add**
-  to this team, **New team** or **Cancel** (like Escape). New team: the cursor goes to "Team name", the "Create" button flashes red, and
-  the character will be a member of the created team, with you as leader. Team members are highlighted in gold. A tooltip on hover gives the
+  **Right-click** on a character always asks for confirmation. With no team selected: create a team
+  named after it, with it as leader, or cancel. With a team selected (it is not a member of): **Add**
+  to this team, **New team** (the cursor goes to "Team name" and the "Create" button flashes red; the
+  character is not added to it) or **Cancel** (like Escape). **Left-click** removes it from the
+  selected team, after confirmation. Team members are highlighted in gold. A tooltip on hover gives the
   character's name, recalls these actions, then lists the teams it already belongs to (the selected
   team in green).
   **Shift + click** on a character **deletes** it from Polypode, after a confirmation listing what

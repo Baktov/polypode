@@ -239,6 +239,8 @@ P.AddTranslations(P.L, "enUS", {
 	["%s n'est pas dans l'équipe « %s » (leader : %s).|n|nL'ajouter à cette équipe, ou créer une nouvelle équipe ?"] = "%s is not in team \"%s\" (leader: %s).|n|nAdd them to this team, or create a new team?",
 	["Ajouter"] = "Add",
 	["Nouvelle équipe"] = "New team",
+	["Ajouter %s à l'équipe « %s », ou créer une nouvelle équipe ?"] = "Add %s to team \"%s\", or create a new team?",
+	["Créer une équipe au nom de %s, avec lui pour leader ?"] = "Create a team named after %s, with them as leader?",
 	["Retirer"] = "Remove",
 	["(c'est le leader : l'équipe n'aura plus de leader)"] = "(this is the leader: the team will have no leader)",
 	["Compte WoW de %s"] = "WoW account of %s",

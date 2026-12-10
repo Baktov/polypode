@@ -221,13 +221,12 @@ local function ConfirmRemoveMember(teamName, key)
 		{ team = teamName, key = key })
 end
 
--- AJOUT À UNE ÉQUIPE QUI A DÉJÀ UN LEADER (2.38.0) : clic droit sur un personnage qui n'en est
--- pas membre. On demande s'il faut l'y ajouter ou créer une nouvelle équipe : dans ce cas, le
--- curseur va dans « Nom de l'équipe », le bouton « Créer » clignote en rouge, et le personnage
--- sera ajouté à l'équipe créée (pendingNewTeamMember, lu par SubmitTeam de BuildUI).
+-- AJOUT À L'ÉQUIPE SÉLECTIONNÉE (2.38.0, toujours confirmé depuis 2.39.0) : clic droit sur un
+-- personnage qui n'en est pas membre. On demande : l'ajouter, créer une nouvelle équipe (le
+-- curseur va dans « Nom de l'équipe » et le bouton « Créer » clignote en rouge ; le personnage
+-- n'y est pas ajouté), ou annuler.
 local ADD_MEMBER_POPUP = "POLYPODE_ADD_MEMBER"
 local CREATE_FLASH_TIME = 4 -- secondes de clignotement du bouton « Créer »
-local pendingNewTeamMember
 
 -- Fait clignoter en rouge le bouton « Créer » (voile posé par BuildUI) pendant CREATE_FLASH_TIME.
 local function FlashCreateButton()
@@ -258,8 +257,7 @@ local function StopCreateFlash()
 end
 
 -- Choix « Nouvelle équipe » : saisie du nom, bouton « Créer » qui clignote.
-local function PromptNewTeam(key)
-	pendingNewTeamMember = key
+local function PromptNewTeam()
 	if ui.teamInput then
 		ui.teamInput:SetFocus()
 	end
@@ -278,8 +276,8 @@ P.OnLanguageApplied(function()
 			P.AddTeamMember(data.team, data.key)
 			P.RefreshUI()
 		end,
-		OnButton2 = function(_, data)
-			PromptNewTeam(data.key)
+		OnButton2 = function()
+			PromptNewTeam()
 		end,
 		OnButton3 = function() end,
 		timeout = 0,
@@ -289,18 +287,18 @@ P.OnLanguageApplied(function()
 	}
 end)
 
--- Clic droit d'ajout : direct si l'équipe n'a pas de leader ou si key en est déjà membre, sinon
--- demande (ADD_MEMBER_POPUP).
+-- Clic droit d'ajout : rien si key est déjà membre, sinon demande (ADD_MEMBER_POPUP).
 local function AddMemberOrAsk(teamName, key)
 	local members = P.GetTeamMembers(teamName)
-	local leader = P.GetTeamLeader(teamName)
-	if not leader or (members and members[key]) then
-		P.AddTeamMember(teamName, key)
-		P.RefreshUI()
+	if members and members[key] then
 		return
 	end
-	local question = L["%s n'est pas dans l'équipe « %s » (leader : %s).|n|nL'ajouter à cette équipe, ou créer une nouvelle équipe ?"]
-		:format(P.GetDisplayName(key, true), teamName, P.GetDisplayName(leader))
+	local leader = P.GetTeamLeader(teamName)
+	local question = leader
+		and L["%s n'est pas dans l'équipe « %s » (leader : %s).|n|nL'ajouter à cette équipe, ou créer une nouvelle équipe ?"]
+			:format(P.GetDisplayName(key, true), teamName, P.GetDisplayName(leader))
+		or L["Ajouter %s à l'équipe « %s », ou créer une nouvelle équipe ?"]
+			:format(P.GetDisplayName(key, true), teamName)
 	StaticPopup_Show(ADD_MEMBER_POPUP, question, nil, { team = teamName, key = key })
 end
 
@@ -395,6 +393,24 @@ local function CreateTeamWithLeader(key)
 		UIErrorsFrame:AddMessage(err, 1, 0.1, 0.1)
 	end
 end
+
+-- Clic droit sans équipe sélectionnée (2.39.0) : création confirmée de l'équipe à son nom.
+local CREATE_TEAM_POPUP = "POLYPODE_CREATE_TEAM_FOR"
+
+P.OnLanguageApplied(function()
+	StaticPopupDialogs[CREATE_TEAM_POPUP] = {
+		text = L["Créer une équipe au nom de %s, avec lui pour leader ?"],
+		button1 = L["Créer"],
+		button2 = CANCEL,
+		OnAccept = function(_, data)
+			CreateTeamWithLeader(data)
+		end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		preferredIndex = 3,
+	}
+end)
 
 -- Personnage, en interface manette : actions d'équipe, compte WoW, suppression.
 local function ShowCharacterMenu(owner, key)
@@ -2046,7 +2062,8 @@ function P.BuildUI()
 			end
 			if not selectedTeam then
 				if mouseButton == "RightButton" then
-					CreateTeamWithLeader(data.key) -- sans équipe sélectionnée : équipe à son nom
+					-- Sans équipe sélectionnée : équipe à son nom, après confirmation.
+					StaticPopup_Show(CREATE_TEAM_POPUP, P.GetDisplayName(data.key, true), nil, data.key)
 				else
 					UIErrorsFrame:AddMessage(L["Sélectionnez d'abord une équipe (ou clic droit pour en "
 						.. "créer une avec ce personnage pour leader)."], 1, 0.1, 0.1)
@@ -2205,7 +2222,6 @@ function P.BuildUI()
 
 	-- Valide la saisie (Entrée ou bouton) : crée l'équipe, ou affiche l'erreur à l'écran. Hors mode
 	-- solo, le personnage qui la crée en devient membre et leader (confort : il peut s'en retirer).
-	-- Choix « Nouvelle équipe » (AddMemberOrAsk) : le personnage cliqué en devient membre aussi.
 	local function SubmitTeam()
 		local ok, result = P.CreateTeam(teamInput:GetText())
 		if ok then
@@ -2218,11 +2234,6 @@ function P.BuildUI()
 				UIErrorsFrame:AddMessage(L["Équipe « %s » créée, leader : %s."]:format(result, P.GetDisplayName(key)),
 					1, 0.82, 0)
 			end
-			local pending = pendingNewTeamMember
-			pendingNewTeamMember = nil
-			if pending and pending ~= key and P.GetCharacter(pending) and not P.IsSoloMode() then
-				P.AddTeamMember(result, pending)
-			end
 			P.RefreshUI()
 		else
 			UIErrorsFrame:AddMessage(result, 1, 0.1, 0.1)
@@ -2230,7 +2241,6 @@ function P.BuildUI()
 	end
 	teamInput:SetScript("OnEnterPressed", SubmitTeam)
 	teamInput:SetScript("OnEscapePressed", function(self)
-		pendingNewTeamMember = nil
 		StopCreateFlash()
 		self:ClearFocus()
 	end)

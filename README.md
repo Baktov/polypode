@@ -181,11 +181,12 @@ côte à côte :
   avec elle. L'ajout est partagé avec vos autres Polypode connectés. Le royaume de la cible est
   bien relevé, aussi sur WoW Forever et pour un autre royaume ; si le personnage ajouté a Polypode,
   sa propre annonce remplace l'ajout (places dans les équipes reprises, sans doublon).
-  Quand une équipe est sélectionnée : **clic droit** sur un personnage l'ajoute à l'équipe,
-  **clic gauche** l'en retire, après confirmation. Si l'équipe a déjà un leader, le clic droit
-  demande d'abord : **Ajouter** à cette équipe, **Nouvelle équipe** ou **Annuler** (comme Échap). Nouvelle équipe : le curseur va dans « Nom de
-  l'équipe », le bouton « Créer » clignote en rouge, et le personnage sera membre de l'équipe créée,
-  avec vous pour leader. Les membres de l'équipe sont surlignés en doré. Une infobulle au survol donne le nom du personnage, rappelle ces actions, puis liste les équipes dont il fait déjà partie (l'équipe sélectionnée en vert).
+  Le **clic droit** sur un personnage demande toujours confirmation. Sans équipe sélectionnée :
+  créer une équipe à son nom, avec lui pour leader, ou annuler. Avec une équipe sélectionnée (dont
+  il n'est pas membre) : **Ajouter** à cette équipe, **Nouvelle équipe** (le curseur va dans « Nom
+  de l'équipe » et le bouton « Créer » clignote en rouge ; le personnage n'y est pas ajouté) ou
+  **Annuler** (comme Échap). Le **clic gauche** le retire de l'équipe sélectionnée, après
+  confirmation. Les membres de l'équipe sont surlignés en doré. Une infobulle au survol donne le nom du personnage, rappelle ces actions, puis liste les équipes dont il fait déjà partie (l'équipe sélectionnée en vert).
   **Maj + clic** sur un personnage le **supprime** de Polypode, après une confirmation qui liste
   ce qui part avec lui : ses équipes, son compte WoW nommé et les données des addons compagnons
   (relevés de Polypode Data et Polypode Suivi, profils de Polypode Profil rangés sous lui). La
@@ -719,6 +720,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 ---
 
 ## Version
+
+`2.39.0` : « Personnages disponibles » : le clic droit demande toujours confirmation, avec ou sans leader dans l'équipe, et aussi sans équipe sélectionnée (création de l'équipe à son nom) ; « Nouvelle équipe » n'ajoute plus le personnage cliqué à l'équipe créée.
 
 `2.38.1` : fenêtre d'ajout à une équipe : troisième bouton « Annuler » ; Échap ne lance plus « Nouvelle équipe ».
 
