@@ -72,6 +72,8 @@ P.defaults = {
 	theme = "auto",
 	themeStyle = "chronique",
 	themeModuleColor = true,
+	-- Police du thème Polypode (2.36.0) : "jeu" (défaut), "alegreya", "arialn" ou "fira", changée à chaud.
+	themeFont = "jeu",
 	-- Animation des fenêtres (UI_Animation.lua) : "bouton", "fondu", "depli" ou "aucune", tout thème.
 	windowAnimation = "bouton",
 	-- Placement des fenêtres des modules (UI_Docking.lua) : "tiroir", "aimant" ou "libre" ;

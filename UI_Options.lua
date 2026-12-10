@@ -152,7 +152,7 @@ end
 local function CreateListRow(element)
 	local row = CreateFrame("Frame", nil, element)
 	row:SetHeight(LIST_ROW_HEIGHT)
-	row.Label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	row.Label = row:CreateFontString(nil, "ARTWORK", P.Font("GameFontHighlight"))
 	row.Label:SetPoint("LEFT", 52, 0)
 	row.Label:SetJustifyH("LEFT")
 	row.Check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
@@ -372,6 +372,22 @@ function P.BuildOptions()
 	AddDropdown(themeStyleSetting, P.THEME_STYLE_CHOICES,
 		L["Chronique : bronze et or. Plat : ardoise mate, sobre. Fougère : vert mousse et or. "
 		.. "Appliqué tout de suite à toutes les fenêtres, avec le thème Polypode."])
+
+	local themeFontSetting = Settings.RegisterProxySetting(
+		category,
+		"POLYPODE_THEME_FONT",
+		Settings.VarType.String,
+		L["Police du thème Polypode"],
+		"jeu",
+		function()
+			return P.db.themeFont
+		end,
+		P.SetThemeFont
+	)
+	AddDropdown(themeFontSetting, P.THEME_FONT_CHOICES,
+		L["Police des fenêtres de Polypode et de ses modules, avec le thème Polypode. Police du jeu "
+		.. "(défaut) : celle de WoW. Alegreya Sans (celle du site Histoire), Arial Narrow ou Fira Sans "
+		.. "Light : plus fines. Appliquée tout de suite, pour tous vos personnages."])
 
 	local themeModuleColorSetting = Settings.RegisterProxySetting(
 		category,

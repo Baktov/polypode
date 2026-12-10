@@ -186,6 +186,38 @@ local function Rotate(texture, degrees)
 	end
 end
 
+-- Police du thème Polypode (2.36.0, P.db.themeFont, tout le compte, changée à chaud) : "jeu" (défaut,
+-- police du jeu telle quelle), sinon un fichier posé sur les objets de police de Polypode, taille
+-- de l'objet copié + delta (Alegreya Sans a un œil plus petit). Les polices livrées sont sous
+-- licence SIL OFL 1.1 (Fonts/OFL-*.txt) ; Arial Narrow est fournie par le jeu.
+local FONT_DIR = "Interface\\AddOns\\Polypode\\Fonts\\"
+P.THEME_FONTS = {
+	alegreya = { file = FONT_DIR .. "AlegreyaSans-Regular.ttf", delta = 1 },
+	arialn = { file = "Fonts\\ARIALN.TTF", delta = 1 },
+	fira = { file = FONT_DIR .. "FiraSans-Light.ttf", delta = 0 },
+}
+P.THEME_FONT_CHOICES = {
+	{ "jeu", L["Police du jeu"] },
+	{ "alegreya", "Alegreya Sans" },
+	{ "arialn", "Arial Narrow" },
+	{ "fira", "Fira Sans Light" },
+}
+
+-- [objet de police de Polypode] = objet du jeu qu'il copie (GameFontNormal...).
+local fontObjects = {}
+
+-- Recopie l'objet du jeu (police, taille, couleur, ombre) puis pose la police choisie.
+local function ApplyFontTo(font, base)
+	font:CopyFontObject(base)
+	local info = P.THEME_FONTS[P.db and P.db.themeFont]
+	if info then
+		local _, size, flags = font:GetFont()
+		if size then
+			font:SetFont(info.file, size + info.delta, flags or "")
+		end
+	end
+end
+
 -- Polices des boutons (normal, survol, désactivé), recolorées par le style.
 local fonts
 local function ThemeFonts()
@@ -196,7 +228,8 @@ local function ThemeFonts()
 			disabled = CreateFont("PolypodeThemeButtonDisabledFont"),
 		}
 		for _, font in pairs(fonts) do
-			font:CopyFontObject(GameFontNormal)
+			fontObjects[font] = GameFontNormal
+			ApplyFontTo(font, GameFontNormal)
 		end
 	end
 	return fonts
@@ -579,12 +612,69 @@ local function ScheduleApply()
 	end)
 end
 
+-- Nom d'un objet de police du jeu (GameFontNormal...) que Polypode peut remplacer, sinon nil.
+local function BaseFontName(font)
+	local name = font and font.GetName and font:GetName()
+	if name and _G[name] == font and not fontObjects[font] and not name:find("^Polypode") then
+		return name
+	end
+end
+
+-- Passe une région de texte (FontString, EditBox) ou les polices d'un bouton sur les objets de
+-- Polypode (P.Font). Une police posée par SetFont (sans objet) reste telle quelle.
+local function SwapFont(region)
+	local objectType = region:GetObjectType()
+	local base = (objectType == "FontString" or objectType == "EditBox") and region:GetFontObject()
+	local name = base and BaseFontName(base)
+	if name then
+		-- police changée à la main (SetFont) : le texte ne suit plus son objet, on le laisse
+		local file, size = region:GetFont()
+		local baseFile, baseSize = base:GetFont()
+		if file == baseFile and size == baseSize then
+			local r, g, b, a = region:GetTextColor()
+			region:SetFontObject(P.Font(name))
+			region:SetTextColor(r, g, b, a) -- couleur posée par le code (classe, état) gardée
+		end
+	end
+	if region.GetNormalFontObject then
+		for _, kind in ipairs({ "Normal", "Highlight", "Disabled" }) do
+			local buttonFont = BaseFontName(region["Get" .. kind .. "FontObject"](region))
+			if buttonFont then
+				region["Set" .. kind .. "FontObject"](region, P.Font(buttonFont))
+			end
+		end
+	end
+end
+
+-- Tous les textes d'un cadre et de ses enfants (textes créés par des modèles de Blizzard ou avec
+-- un nom d'objet du jeu) : au premier skin, puis à chaque affichage d'une fenêtre. Un cadre protégé
+-- est laissé de côté en combat.
+local function SwapFonts(frame)
+	if frame.IsProtected and frame:IsProtected() and InCombatLockdown() then
+		return
+	end
+	local objectType = frame:GetObjectType()
+	if objectType == "EditBox" or objectType == "Button" or objectType == "CheckButton" then
+		SwapFont(frame)
+	end
+	for _, region in ipairs({ frame:GetRegions() }) do
+		if region:GetObjectType() == "FontString" then
+			SwapFont(region)
+		end
+	end
+	for _, child in ipairs({ frame:GetChildren() }) do
+		SwapFonts(child)
+	end
+end
+
 local function Skin(kind, widget, moduleKey)
 	local data = skinned[widget]
 	if not data then
 		data = { kind = kind, module = moduleKey }
 		skinned[widget] = data
+		SwapFonts(widget)
 		if kind == "frame" then
+			widget:HookScript("OnShow", SwapFonts)
 			ScheduleApply()
 		end
 	end
@@ -598,6 +688,40 @@ end
 -- Thème Polypode actif pour cette session ?
 function P.IsPolypodeTheme()
 	return ActiveTheme() == "polypode"
+end
+
+-- Objet de police à donner à CreateFontString / SetFontObject à la place d'un objet du jeu
+-- (2.36.0) : thème Polypode, « PolypodeGameFontNormal »..., copie de l'objet du jeu avec la police
+-- choisie (P.db.themeFont) ; autre thème (ou nom inconnu), le nom reçu tel quel.
+function P.Font(name)
+	if not P.db or ActiveTheme() ~= "polypode" or type(name) ~= "string" or type(_G[name]) ~= "table" then
+		return name
+	end
+	local objName = "Polypode" .. name
+	if not _G[objName] then
+		local font = CreateFont(objName)
+		fontObjects[font] = _G[name]
+		ApplyFontTo(font, _G[name])
+	end
+	return objName
+end
+
+-- Repose la police choisie sur tous les objets de Polypode : les textes qui les utilisent suivent
+-- aussitôt. Aussi à PLAYER_LOGIN (Events.lua), après les addons qui changent les polices du jeu.
+function P.RefreshThemeFonts()
+	if ActiveTheme() ~= "polypode" then
+		return
+	end
+	for font, base in pairs(fontObjects) do
+		ApplyFontTo(font, base)
+	end
+	UpdateFonts()
+end
+
+function P.SetThemeFont(value)
+	P.db.themeFont = P.THEME_FONTS[value] and value or "jeu"
+	P.RefreshThemeFonts()
+	P.ApplyTheme()
 end
 
 -- Couleur d'un jeton du style courant (bg, bar, border, inner, title, text, muted, accent, button,

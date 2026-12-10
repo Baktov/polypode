@@ -225,7 +225,7 @@ local function Build()
 	frame:Hide()
 	tinsert(UISpecialFrames, frame:GetName()) -- Échap ferme le menu
 
-	local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	local title = frame:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormal"))
 	title:SetPoint("TOPLEFT", 12, -10)
 	title:SetPoint("RIGHT", -30, 0)
 	title:SetJustifyH("LEFT")

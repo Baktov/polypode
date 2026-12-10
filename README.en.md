@@ -567,6 +567,7 @@ window):
 | **Langue / Language** (at the top) | Auto | Language of Polypode and its modules: Auto (the game's), Français, English, Deutsch, Español, Italiano or Português (Brasil); applied after `/reload` (see "Languages"). For **all your characters** |
 | Theme | Automatic | Automatic (EllesmereUI or ElvUI if loaded on this character, otherwise Polypode), Polypode, Native WoW, EllesmereUI or ElvUI (those two if installed); applied after `/reload` (see "Appearance"). For **all your characters** |
 | Polypode theme style | Chronicle | Chronicle, Flat or Fern; applied at once to all windows (Polypode theme). For **all your characters** |
+| Polypode theme font | Game font | Game font, Alegreya Sans, Arial Narrow or Fira Sans Light; applied at once to all windows (Polypode theme, see "Appearance"). For **all your characters** |
 | Window animation | From the button | From the button, Fade and slide, Unfold or None; applied at once (see "Appearance"). For **all your characters** |
 | Window placement | Drawer | Drawer, Free with magnet, Single window or Free (see "Appearance"). For **all your characters** |
 | Window: module buttons in a column | Yes | Module buttons in a column against the left edge of the Polypode window (right if there is no room), as in single window mode, instead of the title bar: the window can be much narrower (default widths 600, and 500 in solo mode, widened if the title bar needs it), the title moves to the left, after the sync light; drawers and the magnet sit against the column. The display and order choices of the module buttons apply to the column. For **all your characters** |
@@ -614,6 +615,8 @@ window):
 
 An EllesmereUI or ElvUI theme chosen while that addon is no longer loaded falls back to the Polypode theme.
 
+**Polypode theme font** option (Polypode theme only, applied at once): font of the text in the windows of Polypode and its modules. **Game font** (default): WoW's own, as before; **Alegreya Sans** (the Histoire website's), **Arial Narrow** (provided by the game) or **Fira Sans Light**: thinner. Sizes stay the game's (Alegreya Sans and Arial Narrow one point larger, their letters being smaller). Alegreya Sans and Fira Sans Light are shipped in `Fonts/`, under the free SIL Open Font License 1.1 (`Fonts/OFL-*.txt` files). With the EllesmereUI, ElvUI or native themes, fonts do not change.
+
 **Window animation** option (with every theme, applied at once): opening and closing of the windows of Polypode and its modules. **From the button** (default): the window grows from the button clicked to open it and returns to it when closed (opened by a key binding or a command: fade); **Fade and slide**: it appears while sliding down a few pixels; **Unfold**: it unfolds downward; **None**: immediate. Under 0.2 s to open, 0.12 s to close. The Teleports window (secure buttons) is never animated.
 
 **Window placement** option (applied the next time a module opens): where module windows go around the Polypode window. **Drawer** (default): a module opens against the right edge of the Polypode window, top against top, slides out from that edge and follows the window when it moves; one drawer open per side: a second module opens on the left edge if it is free (or if there is no room on the right), a third one replaces the one on its side; dragged away, it comes loose until it is opened again; when the Polypode window closes, its drawers close. **Free, with magnet**: dragged within 20 pixels of an edge (right, left, bottom) of the Polypode window, a module sticks to it (gold line while dragging), follows it and goes back there each time it opens; moved away, it comes loose. **Single window**: one module open at a time, always at the same place (where the first one opened, then where the window is dragged), with the column of module buttons from the title bar against its left edge (right if there is no room): a click opens that module in place of the previous one, an accent line marks the one shown; independent of the Polypode window. **Free**: no sticking. Polypode window closed when a module opens (drawer, magnet): it opens at its usual place. Modules concerned: Data, Histoire, Suivi and its Grid, Profiles, Teleports (window never moved in combat); Map and Photo have no such window.
@@ -642,6 +645,9 @@ To turn on only if the need is confirmed (simplicity rule):
 Polypode is free software, under the **GNU GPL version 3** ([`LICENSE`](LICENSE)
 file): you may take it, modify it and redistribute it, as long as you keep this license and
 credit the author. Copyright (C) 2026 Baktov.
+
+The fonts shipped in `Fonts/` (Alegreya Sans, Fira Sans Light) keep their own license, the SIL
+Open Font License 1.1 (`Fonts/OFL-AlegreyaSans.txt`, `Fonts/OFL-FiraSans.txt`).
 
 ## Languages
 

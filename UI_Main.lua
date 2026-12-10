@@ -366,7 +366,7 @@ local function CreatePanel(parent, title)
 	panel:SetBackdropColor(0, 0, 0, 0.4)
 	panel:SetBackdropBorderColor(0.4, 0.4, 0.4)
 
-	panel.header = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	panel.header = panel:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormal"))
 	panel.header:SetPoint("TOPLEFT", 10, -8)
 	panel.header:SetPoint("RIGHT", -10, 0)
 	panel.header:SetJustifyH("LEFT")
@@ -516,7 +516,7 @@ local function CreateScrollList(panel, formatFn, top, opts)
 	view:SetElementExtent(opts.rowHeight or ROW_HEIGHT)
 	view:SetElementInitializer(opts.onClick and "Button" or "Frame", function(row, data)
 		if not row.text then
-			row.text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+			row.text = row:CreateFontString(nil, "OVERLAY", P.Font("GameFontHighlight"))
 			row.text:SetPoint("LEFT", 4, 0)
 			row.text:SetPoint("RIGHT", -4, 0)
 			row.text:SetJustifyH("LEFT")
@@ -633,7 +633,7 @@ local function CreateScrollList(panel, formatFn, top, opts)
 		{ topLeft, CreateAnchor("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -inset, 8) })
 
 	-- Texte affiché quand la liste est vide.
-	panel.emptyText = panel:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+	panel.emptyText = panel:CreateFontString(nil, "OVERLAY", P.Font("GameFontDisable"))
 	panel.emptyText:SetPoint("TOPLEFT", inset, -top)
 	panel.emptyText:SetPoint("RIGHT", -inset, 0)
 	panel.emptyText:SetJustifyH("LEFT")
@@ -1124,7 +1124,7 @@ local function BuildSyncStatus(f, anchor)
 	indicator.icon = indicator:CreateTexture(nil, "ARTWORK")
 	indicator.icon:SetSize(12, 12)
 	indicator.icon:SetPoint("LEFT")
-	indicator.text = indicator:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	indicator.text = indicator:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalSmall"))
 	indicator.text:SetPoint("LEFT", indicator.icon, "RIGHT", 3, 0)
 	indicator:SetScript("OnEnter", SyncTooltip)
 	indicator:SetScript("OnLeave", GameTooltip_Hide)
@@ -1663,7 +1663,7 @@ function P.BuildUI()
 	f:SetBackdropColor(0, 0, 0, 0.85)
 	f:Hide()
 
-	local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	local title = f:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalLarge"))
 	title:SetPoint("TOP", 0, -14)
 	title:SetText("Polypode")
 	f.TitleText = title -- repositionné par UI_Skin.lua selon le skin
@@ -1695,7 +1695,7 @@ function P.BuildUI()
 	optionsBtn:SetScript("OnLeave", GameTooltip_Hide)
 
 	-- Canal dédié (barre de titre, à droite de Options) : validé par Entrée, Échap annule.
-	local channelLabel = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	local channelLabel = f:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalSmall"))
 	channelLabel:SetPoint("LEFT", optionsBtn, "RIGHT", 10, 0)
 	channelLabel:SetText(L["Canal :"])
 
@@ -1710,7 +1710,7 @@ function P.BuildUI()
 	soloCheck:SetPoint("LEFT", channelInput, "RIGHT", 6, 0)
 	local soloText = soloCheck.Text or soloCheck.text
 	if soloText then
-		soloText:SetFontObject("GameFontNormalSmall")
+		soloText:SetFontObject(P.Font("GameFontNormalSmall"))
 		soloText:SetText("|cffff4040" .. L["Solo"] .. "|r")
 	end
 	soloCheck:SetScript("OnClick", function(self)

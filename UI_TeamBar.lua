@@ -286,7 +286,7 @@ end
 -- nom, barre de vie en bas pour un membre groupé et connecté (option P.charDb.teamBar.healthBar).
 local function DecorateRow(row, data)
 	if not row.stateText then
-		row.stateText = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+		row.stateText = row:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalSmall"))
 		row.stateText:SetPoint("RIGHT", -4, 0)
 		row.stateText:SetJustifyH("RIGHT")
 		row.text:SetPoint("RIGHT", row.stateText, "LEFT", -4, 0)
@@ -612,9 +612,9 @@ end
 local function CreateModuleButton(spec)
 	local button = CreateFrame("Button", nil, moduleColumn, "UIPanelButtonTemplate")
 	button:SetSize(MODULE_WIDTH, MODULE_HEIGHT)
-	button:SetNormalFontObject("GameFontNormalSmall")
-	button:SetHighlightFontObject("GameFontHighlightSmall")
-	button:SetDisabledFontObject("GameFontDisableSmall")
+	button:SetNormalFontObject(P.Font("GameFontNormalSmall"))
+	button:SetHighlightFontObject(P.Font("GameFontHighlightSmall"))
+	button:SetDisabledFontObject(P.Font("GameFontDisableSmall"))
 	button:SetText(ShortLabel(spec.text))
 	if spec.rightClick then
 		button:RegisterForClicks("LeftButtonUp", "RightButtonUp")

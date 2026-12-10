@@ -133,7 +133,7 @@ local function Build()
 	frame:Hide()
 	tinsert(UISpecialFrames, "PolypodeImportFrame") -- Échap ferme la fenêtre
 
-	local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	local title = frame:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalLarge"))
 	title:SetPoint("TOP", 0, -14)
 	title:SetText(L["Importer des personnages"])
 	frame.TitleText = title
@@ -142,7 +142,7 @@ local function Build()
 	closeBtn:SetPoint("TOPRIGHT", -4, -4)
 	frame.CloseButton = closeBtn
 
-	local help = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	local help = frame:CreateFontString(nil, "OVERLAY", P.Font("GameFontHighlightSmall"))
 	help:SetPoint("TOPLEFT", 16, -40)
 	help:SetPoint("RIGHT", -16, 0)
 	help:SetJustifyH("LEFT")
@@ -164,7 +164,7 @@ local function Build()
 	editBox:SetMultiLine(true)
 	editBox:SetAutoFocus(false)
 	editBox:SetMaxLetters(0)
-	editBox:SetFontObject(ChatFontNormal)
+	editBox:SetFontObject(P.Font("ChatFontNormal"))
 	editBox:SetWidth(FRAME_WIDTH - 76)
 	editBox:SetScript("OnEscapePressed", editBox.ClearFocus)
 	-- Le défilement suit le curseur (fonctions de Blizzard, InputBoxTemplates.lua).
@@ -184,7 +184,7 @@ local function Build()
 		editBox:SetFocus()
 	end)
 
-	statusText = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	statusText = frame:CreateFontString(nil, "OVERLAY", P.Font("GameFontHighlightSmall"))
 	statusText:SetPoint("TOPLEFT", panel, "BOTTOMLEFT", 4, -8)
 	statusText:SetPoint("RIGHT", -16, 0)
 	statusText:SetJustifyH("LEFT")

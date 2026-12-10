@@ -87,6 +87,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
 		P.SayHello()
 		P.BuildMinimapButton()
 		P.BuildOptions()
+		P.RefreshThemeFonts() -- polices du thème Polypode recopiées après les addons qui changent celles du jeu
 		P.RefreshTeamBar() -- barre flottante laissée affichée à la déconnexion
 		P.JoinSyncChannelLater()
 		P.UpdateLeaderMacros()

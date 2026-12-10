@@ -594,6 +594,7 @@ fenêtre principale) :
 | **Langue / Language** (en tête) | Auto | Langue de Polypode et de ses modules : Auto (celle du jeu), Français, English, Deutsch, Español, Italiano ou Português (Brasil) ; appliquée après `/reload` (voir « Langues »). Pour **tous vos personnages** |
 | Thème | Automatique | Automatique (EllesmereUI ou ElvUI s'ils sont chargés sur ce personnage, sinon Polypode), Polypode, Natif WoW, EllesmereUI ou ElvUI (ces deux-là s'ils sont installés) ; appliqué après `/reload` (voir « Apparence »). Pour **tous vos personnages** |
 | Style du thème Polypode | Chronique | Chronique, Plat ou Fougère ; appliqué tout de suite à toutes les fenêtres (thème Polypode). Pour **tous vos personnages** |
+| Police du thème Polypode | Police du jeu | Police du jeu, Alegreya Sans, Arial Narrow ou Fira Sans Light ; appliquée tout de suite à toutes les fenêtres (thème Polypode, voir « Apparence »). Pour **tous vos personnages** |
 | Animation des fenêtres | Sortie du bouton | Sortie du bouton, Fondu et glissement, Dépliage ou Aucune ; appliquée tout de suite (voir « Apparence »). Pour **tous vos personnages** |
 | Placement des fenêtres | Tiroir | Tiroir, Libre avec aimant, Fenêtre unique ou Libre (voir « Apparence »). Pour **tous vos personnages** |
 | Style Plat : couleur par module | Oui | Style Plat : trait du haut des fenêtres et survol des boutons à la couleur du module ; décochée, une seule couleur d'accent. Pour **tous vos personnages** |
@@ -643,6 +644,8 @@ Option **Thème** (Options → AddOns → Polypode, pour tous vos personnages, a
 
 Un thème EllesmereUI ou ElvUI choisi alors que l'addon n'est plus chargé revient au thème Polypode.
 
+Option **Police du thème Polypode** (thème Polypode seulement, appliquée tout de suite) : police des textes des fenêtres de Polypode et de ses modules. **Police du jeu** (défaut) : celle de WoW, comme avant ; **Alegreya Sans** (celle du site Histoire), **Arial Narrow** (fournie par le jeu) ou **Fira Sans Light** : plus fines. Les tailles restent celles du jeu (Alegreya Sans et Arial Narrow un point plus grand, leurs lettres étant plus petites). Alegreya Sans et Fira Sans Light sont livrées dans `Fonts/`, sous licence libre SIL Open Font License 1.1 (fichiers `Fonts/OFL-*.txt`). Avec les thèmes EllesmereUI, ElvUI ou natif, les polices ne changent pas.
+
 Option **Animation des fenêtres** (avec tous les thèmes, appliquée tout de suite) : ouverture et fermeture des fenêtres de Polypode et de ses modules. **Sortie du bouton** (défaut) : la fenêtre grandit depuis le bouton cliqué pour l'ouvrir et y retourne à la fermeture (ouverte par un raccourci ou une commande : fondu) ; **Fondu et glissement** : elle apparaît en descendant de quelques pixels ; **Dépliage** : elle se déplie vers le bas ; **Aucune** : immédiat. Moins de 0,2 s à l'ouverture, 0,12 s à la fermeture. La fenêtre Téléports (boutons sécurisés) n'est jamais animée.
 
 Option **Placement des fenêtres** (appliquée à la prochaine ouverture d'un module) : place des fenêtres des modules autour de la fenêtre Polypode. **Tiroir** (défaut) : un module s'ouvre accolé au bord droit de la fenêtre Polypode, haut contre haut, glisse depuis ce bord et suit la fenêtre quand on la déplace ; un seul tiroir ouvert par côté : un deuxième module s'ouvre au bord gauche s'il est libre (ou si la place manque à droite), un troisième remplace celui de son côté ; glissé loin, il se détache jusqu'à sa prochaine ouverture ; la fenêtre Polypode fermée, ses tiroirs se ferment. **Libre, avec aimant** : glissé à moins de 20 pixels d'un bord (droit, gauche, bas) de la fenêtre Polypode, un module s'y accroche (trait doré pendant le glisser), la suit et y revient à chaque ouverture ; éloigné, il se détache. **Fenêtre unique** : un seul module ouvert à la fois, toujours au même endroit (la place du premier ouvert, puis celle où on glisse la fenêtre), avec contre son bord gauche (droit si la place manque) la colonne des boutons de modules de la barre de titre : un clic ouvre ce module à la place du précédent, un trait d'accent marque celui qui est affiché ; indépendante de la fenêtre Polypode. **Libre** : aucune accroche. Fenêtre Polypode fermée à l'ouverture d'un module (tiroir, aimant) : il s'ouvre à sa place habituelle. Modules concernés : Data, Histoire, Suivi et sa Grille, Profils, Téléports (fenêtre jamais déplacée en combat) ; Map et Photo n'ont pas de fenêtre de ce genre.
@@ -688,6 +691,9 @@ Polypode est un logiciel libre, sous licence **GNU GPL version 3** (fichier
 [`LICENSE`](LICENSE)) : vous pouvez le reprendre, le modifier et le redistribuer, à condition de
 garder cette licence et de citer l'auteur. Copyright (C) 2026 Baktov.
 
+Les polices livrées dans `Fonts/` (Alegreya Sans, Fira Sans Light) restent sous leur propre licence,
+la SIL Open Font License 1.1 (`Fonts/OFL-AlegreyaSans.txt`, `Fonts/OFL-FiraSans.txt`).
+
 ## Langues (Languages)
 
 Polypode s'affiche dans la langue du jeu : **français**, **anglais**, **allemand**, **espagnol**,
@@ -708,6 +714,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 ---
 
 ## Version
+
+`2.36.0` : option **Police du thème Polypode** (Options > AddOns > Polypode, sous le style) : police du jeu (défaut), Alegreya Sans, Arial Narrow ou Fira Sans Light, plus fines, appliquée tout de suite à toutes les fenêtres de Polypode et de ses modules, avec le thème Polypode. Les modules passent leurs textes par `P.Font`.
 
 `2.35.1` : WoW Forever, royaume vide : à la connexion, un personnage dont le royaume arrive vide n'est plus retiré de la liste (avec ses données dans les modules) quand on se connecte sur un autre ; il est fusionné dans sa fiche au royaume connu s'il en a une, sinon gardé. Un personnage créé depuis la mise à jour du jeu perdait ainsi ses profils (sauvegarde de Polypode Profil disparue).
 

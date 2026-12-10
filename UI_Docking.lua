@@ -270,8 +270,8 @@ local function StripButton(strip, index)
 	end
 	button = CreateFrame("Button", nil, strip, "UIPanelButtonTemplate")
 	button:SetSize(STRIP_BUTTON_WIDTH, STRIP_BUTTON_HEIGHT)
-	button:SetNormalFontObject("GameFontNormalSmall")
-	button:SetHighlightFontObject("GameFontHighlightSmall")
+	button:SetNormalFontObject(P.Font("GameFontNormalSmall"))
+	button:SetHighlightFontObject(P.Font("GameFontHighlightSmall"))
 	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	button:SetScript("OnClick", function(self, mouseButton)
 		local spec = self.spec

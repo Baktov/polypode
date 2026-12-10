@@ -54,7 +54,7 @@ local function Build()
 	frame:Hide()
 	tinsert(UISpecialFrames, "PolypodeTokensFrame") -- Échap ferme la fenêtre
 
-	local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	local title = frame:CreateFontString(nil, "OVERLAY", P.Font("GameFontNormalLarge"))
 	title:SetPoint("TOP", 0, -14)
 	title:SetText(L["Comptes autorisés"])
 	frame.TitleText = title
