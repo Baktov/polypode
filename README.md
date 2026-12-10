@@ -717,6 +717,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.37.2` : groupage automatique : un membre tout juste ajouté à l'équipe accepte l'invitation du leader même si elle arrive avant l'équipe (il l'attend jusqu'à 10 secondes) ; « Inviter l'équipe » envoie l'équipe avant les invitations.
+
 `2.37.1` : synchro : l'annonce est chuchotée aux personnages de vos comptes même quand le client a un canal dédié, un groupe ou une guilde (avant, un client avec canal et un client sans canal ne se trouvaient pas) ; le canal saisi dans la fenêtre ou les options est enregistré aussi en cliquant ailleurs, plus seulement par Entrée.
 
 `2.37.0` : option **Taille de la police du thème Polypode** (sous la police, 80 à 120 %, défaut 100 %) : tous les textes des fenêtres de Polypode et de ses modules grandissent ou rapetissent dans la même proportion, appliquée tout de suite ; grisée hors thème Polypode.

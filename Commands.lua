@@ -159,15 +159,16 @@ function P.InviteSelectedTeam()
 		ShowError(reason)
 		return
 	end
+	-- Dans tous les cas, partage l'équipe avec les Polypode des membres (et des clients
+	-- connectés), qui la sélectionnent ; avant l'invitation (2.37.2), pour qu'elle les précède
+	-- si possible (le membre attend aussi l'équipe quelques secondes, AutoGroup.lua).
+	P.SyncTeam(team, nil, true)
 	local ok, message = P.InviteTeam(team)
 	if ok then
 		ShowInfo(message)
 	else
 		ShowError(message)
 	end
-	-- Dans tous les cas, partage l'équipe avec les Polypode des membres (et des clients
-	-- connectés), qui la sélectionnent.
-	P.SyncTeam(team, nil, true)
 end
 
 -- Fonctions globales des raccourcis clavier (Bindings.xml), noms imposés par l'API WoW.

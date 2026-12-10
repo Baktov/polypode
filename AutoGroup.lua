@@ -95,19 +95,53 @@ local function IsMyTeamLeader(inviterName)
 	return false
 end
 
+-- Invitation pas encore reconnue (2.37.2) : « Inviter l'équipe » invite tout de suite, mais
+-- l'équipe part ensuite par la file de synchro ; un membre tout juste ajouté reçoit donc
+-- l'invitation avant d'apprendre qu'il est dans l'équipe. Elle est revérifiée toutes les
+-- INVITE_RECHECK secondes pendant INVITE_WAIT secondes, tant qu'on n'est pas groupé.
+local INVITE_RECHECK = 0.5
+local INVITE_WAIT = 10
+local pendingInviter, pendingUntil, pendingTicker
+
+local function StopWaiting()
+	pendingInviter, pendingUntil = nil, nil
+	if pendingTicker then
+		pendingTicker:Cancel()
+		pendingTicker = nil
+	end
+end
+
+-- Accepte l'invitation si inviterName est le leader d'une de nos équipes. Renvoie vrai si acceptée.
+local function TryAccept(inviterName)
+	local isLeader, teamName = IsMyTeamLeader(inviterName)
+	if not isLeader then
+		return false
+	end
+	AcceptGroup()
+	hideInvitePopup = true
+	P.Debug("Groupage auto : invitation de " .. inviterName .. " acceptée (équipe « "
+		.. teamName .. " »)")
+	return true
+end
+
 -- Événements de groupe (Events.lua).
 function P.OnGroupEvent(event, inviterName)
 	if event == "PARTY_INVITE_REQUEST" then
+		StopWaiting()
 		if not IsEnabled() or not inviterName or IsInGroup() then
 			return
 		end
-		local isLeader, teamName = IsMyTeamLeader(inviterName)
-		if isLeader then
-			AcceptGroup()
-			hideInvitePopup = true
-			P.Debug("Groupage auto : invitation de " .. inviterName .. " acceptée (équipe « "
-				.. teamName .. " »)")
+		if TryAccept(inviterName) then
+			return
 		end
+		pendingInviter, pendingUntil = inviterName, GetTime() + INVITE_WAIT
+		pendingTicker = C_Timer.NewTicker(INVITE_RECHECK, function()
+			if not pendingInviter or IsInGroup() or GetTime() > pendingUntil or not IsEnabled() then
+				StopWaiting()
+			elseif TryAccept(pendingInviter) then
+				StopWaiting()
+			end
+		end)
 	elseif event == "GROUP_ROSTER_UPDATE" and hideInvitePopup then
 		hideInvitePopup = false
 		if P.IsGamepadUI() then
