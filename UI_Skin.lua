@@ -207,13 +207,18 @@ P.THEME_FONT_CHOICES = {
 local fontObjects = {}
 
 -- Recopie l'objet du jeu (police, taille, couleur, ombre) puis pose la police choisie.
+-- Taille (2.37.0, P.db.themeFontScale, 80 à 120 %) : toutes les tailles multipliées par le même
+-- facteur, titres, textes et petits textes gardent leurs proportions.
+P.THEME_FONT_SCALE_MIN, P.THEME_FONT_SCALE_MAX, P.THEME_FONT_SCALE_STEP = 80, 120, 5
 local function ApplyFontTo(font, base)
 	font:CopyFontObject(base)
 	local info = P.THEME_FONTS[P.db and P.db.themeFont]
-	if info then
-		local _, size, flags = font:GetFont()
-		if size then
-			font:SetFont(info.file, size + info.delta, flags or "")
+	local scale = (P.db and tonumber(P.db.themeFontScale) or 100) / 100
+	if info or scale ~= 1 then
+		local file, size, flags = font:GetFont()
+		if size and file then
+			size = (size + (info and info.delta or 0)) * scale
+			font:SetFont(info and info.file or file, math.floor(size * 2 + 0.5) / 2, flags or "")
 		end
 	end
 end
@@ -765,8 +770,8 @@ function P.RefreshThemeFonts()
 	UpdateFonts()
 end
 
-function P.SetThemeFont(value)
-	P.db.themeFont = P.THEME_FONTS[value] and value or "jeu"
+-- Nouvelle police ou nouvelle taille : objets mis à jour, textes affichés redessinés.
+local function ApplyFontChange()
 	P.RefreshThemeFonts()
 	if ActiveTheme() ~= "polypode" then
 		return
@@ -781,6 +786,17 @@ function P.SetThemeFont(value)
 	if P.RefreshUI then
 		P.RefreshUI() -- largeurs mesurées et listes recalculées avec la nouvelle police
 	end
+end
+
+function P.SetThemeFont(value)
+	P.db.themeFont = P.THEME_FONTS[value] and value or "jeu"
+	ApplyFontChange()
+end
+
+function P.SetThemeFontScale(value)
+	value = tonumber(value) or 100
+	P.db.themeFontScale = math.max(P.THEME_FONT_SCALE_MIN, math.min(P.THEME_FONT_SCALE_MAX, value))
+	ApplyFontChange()
 end
 
 -- Couleur d'un jeton du style courant (bg, bar, border, inner, title, text, muted, accent, button,

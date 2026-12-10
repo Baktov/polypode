@@ -261,9 +261,10 @@ function P.BuildOptions()
 		tooltip = P.ColorClicks(tooltip)
 		local options = Settings.CreateSliderOptions(min, max, step)
 		options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, PercentText)
-		Settings.CreateSlider(category, setting, options, tooltip)
+		local initializer = Settings.CreateSlider(category, setting, options, tooltip)
 		popupItems[#popupItems + 1] = { kind = "slider", setting = setting, min = min, max = max, step = step,
 			format = PercentText, tooltip = tooltip }
+		return initializer
 	end
 	-- values = { { valeur, libellé }, ... }
 	local function AddDropdown(setting, values, tooltip)
@@ -410,6 +411,23 @@ function P.BuildOptions()
 		ThemeOnly(L["Police des fenêtres de Polypode et de ses modules, avec le thème Polypode. Police du jeu "
 		.. "(défaut) : celle de WoW. Alegreya Sans (celle du site Histoire), Arial Narrow ou Fira Sans "
 		.. "Light : plus fines. Appliquée tout de suite, pour tous vos personnages."])))
+
+	local themeFontScaleSetting = Settings.RegisterProxySetting(
+		category,
+		"POLYPODE_THEME_FONT_SCALE",
+		Settings.VarType.Number,
+		L["Taille de la police du thème Polypode"],
+		100,
+		function()
+			return tonumber(P.db.themeFontScale) or 100
+		end,
+		P.SetThemeFontScale
+	)
+	GreyIfInactive(AddSlider(themeFontScaleSetting, P.THEME_FONT_SCALE_MIN, P.THEME_FONT_SCALE_MAX,
+		P.THEME_FONT_SCALE_STEP,
+		ThemeOnly(L["Taille des textes des fenêtres de Polypode et de ses modules (100 % : taille normale). "
+		.. "Titres, textes et petits textes changent tous dans la même proportion. Appliquée tout de suite, "
+		.. "pour tous vos personnages."])))
 
 	local themeModuleColorSetting = Settings.RegisterProxySetting(
 		category,
