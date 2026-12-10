@@ -268,7 +268,7 @@ function P.BuildOptions()
 	-- values = { { valeur, libellé }, ... }
 	local function AddDropdown(setting, values, tooltip)
 		tooltip = P.ColorClicks(tooltip)
-		Settings.CreateDropdown(category, setting, function()
+		local initializer = Settings.CreateDropdown(category, setting, function()
 			local container = Settings.CreateControlTextContainer()
 			for _, value in ipairs(values) do
 				container:Add(value[1], value[2])
@@ -276,6 +276,7 @@ function P.BuildOptions()
 			return container:GetData()
 		end, tooltip)
 		popupItems[#popupItems + 1] = { kind = "dropdown", setting = setting, values = values, tooltip = tooltip }
+		return initializer
 	end
 	-- Boutons des compagnons installés (P.AddTitleButton, demandés au chargement des addons, avant
 	-- ce panneau) : un réglage d'affichage par bouton (aussi en case dans la petite fenêtre du clic
@@ -358,6 +359,27 @@ function P.BuildOptions()
 		.. "Ou au choix : thème Polypode (style ci-dessous), apparence native de WoW, EllesmereUI ou "
 		.. "ElvUI s'ils sont installés. Appliqué après /reload, pour tous vos personnages."])
 
+	-- Style, police et couleur par module n'agissent qu'avec le thème Polypode (thème de la session) :
+	-- sinon grisés dans le panneau (AddModifyPredicate) et dans la petite fenêtre (item.disabled),
+	-- avec la raison ajoutée à leur description (2.36.2).
+	local themeInactive = not P.IsPolypodeTheme()
+	local function ThemeOnly(text)
+		if themeInactive then
+			return text .. "|n|n|cffff8040"
+				.. L["Sans effet avec le thème actuel (%s) : choisissez le thème Polypode, puis /reload."]:format(
+					P.GetActiveThemeLabel()) .. "|r"
+		end
+		return text
+	end
+	local function GreyIfInactive(initializer)
+		if themeInactive then
+			initializer:AddModifyPredicate(function()
+				return false
+			end)
+			popupItems[#popupItems].disabled = true
+		end
+	end
+
 	local themeStyleSetting = Settings.RegisterProxySetting(
 		category,
 		"POLYPODE_THEME_STYLE",
@@ -369,9 +391,9 @@ function P.BuildOptions()
 		end,
 		P.SetThemeStyle
 	)
-	AddDropdown(themeStyleSetting, P.THEME_STYLE_CHOICES,
-		L["Chronique : bronze et or. Plat : ardoise mate, sobre. Fougère : vert mousse et or. "
-		.. "Appliqué tout de suite à toutes les fenêtres, avec le thème Polypode."])
+	GreyIfInactive(AddDropdown(themeStyleSetting, P.THEME_STYLE_CHOICES,
+		ThemeOnly(L["Chronique : bronze et or. Plat : ardoise mate, sobre. Fougère : vert mousse et or. "
+		.. "Appliqué tout de suite à toutes les fenêtres, avec le thème Polypode."])))
 
 	local themeFontSetting = Settings.RegisterProxySetting(
 		category,
@@ -384,10 +406,10 @@ function P.BuildOptions()
 		end,
 		P.SetThemeFont
 	)
-	AddDropdown(themeFontSetting, P.THEME_FONT_CHOICES,
-		L["Police des fenêtres de Polypode et de ses modules, avec le thème Polypode. Police du jeu "
+	GreyIfInactive(AddDropdown(themeFontSetting, P.THEME_FONT_CHOICES,
+		ThemeOnly(L["Police des fenêtres de Polypode et de ses modules, avec le thème Polypode. Police du jeu "
 		.. "(défaut) : celle de WoW. Alegreya Sans (celle du site Histoire), Arial Narrow ou Fira Sans "
-		.. "Light : plus fines. Appliquée tout de suite, pour tous vos personnages."])
+		.. "Light : plus fines. Appliquée tout de suite, pour tous vos personnages."])))
 
 	local themeModuleColorSetting = Settings.RegisterProxySetting(
 		category,
@@ -400,10 +422,10 @@ function P.BuildOptions()
 		end,
 		P.SetThemeModuleColor
 	)
-	AddCheck(themeModuleColorSetting,
-		L["Style Plat : un trait de couleur en haut de chaque fenêtre et le survol des boutons disent "
+	GreyIfInactive(AddCheck(themeModuleColorSetting,
+		ThemeOnly(L["Style Plat : un trait de couleur en haut de chaque fenêtre et le survol des boutons disent "
 		.. "de quel module il s'agit (Histoire bronze, Data bleu, Suivi vert, Téléports violet, Map "
-		.. "orange...). Décochée : une seule couleur d'accent."])
+		.. "orange...). Décochée : une seule couleur d'accent."])))
 
 	local animationSetting = Settings.RegisterProxySetting(
 		category,

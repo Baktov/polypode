@@ -422,6 +422,7 @@ P.AddTranslations(P.L, "itIT", {
 	["Police du thème Polypode"] = "Carattere del tema Polypode",
 	["Police des fenêtres de Polypode et de ses modules, avec le thème Polypode. Police du jeu (défaut) : celle de WoW. Alegreya Sans (celle du site Histoire), Arial Narrow ou Fira Sans Light : plus fines. Appliquée tout de suite, pour tous vos personnages."] = "Carattere delle finestre di Polypode e dei suoi moduli, con il tema Polypode. Carattere del gioco (predefinito): quello di WoW. Alegreya Sans (quello del sito Histoire), Arial Narrow o Fira Sans Light: più sottili. Applicato subito, per tutti i tuoi personaggi.",
 	["Police du jeu"] = "Carattere del gioco",
+	["Sans effet avec le thème actuel (%s) : choisissez le thème Polypode, puis /reload."] = "Nessun effetto con il tema attuale (%s): scegli il tema Polypode, poi /reload.",
 	["Style Plat : couleur par module"] = "Stile piatto: colore per modulo",
 	["Style Plat : un trait de couleur en haut de chaque fenêtre et le survol des boutons disent de quel module il s'agit (Histoire bronze, Data bleu, Suivi vert, Téléports violet, Map orange...). Décochée : une seule couleur d'accent."] = "Stile piatto: una linea colorata in cima a ogni finestra e l'evidenziazione dei pulsanti indicano di quale modulo si tratta (Storia bronzo, Data blu, Monitoraggio verde, Teletrasporti viola, Mappa arancione...). Non spuntata: un solo colore d'accento.",
 	-- UI_Animation.lua, UI_Options.lua : animation des fenêtres (2.27.0)

@@ -223,6 +223,15 @@ local function FillRow(row, item)
 		row.text:SetPoint("LEFT", 6, 0)
 		row.text:SetPoint("RIGHT", dropdown, "LEFT", -6, 0)
 	end
+	-- option sans effet (ex. police du thème Polypode avec un autre thème) : grisée, contrôle inactif
+	local enabled = not item.disabled
+	row:SetAlpha(enabled and 1 or 0.4)
+	for _, key in ipairs({ "check", "slider", "dropdown", "choiceButton", "actionButton" }) do
+		local control = row[key] -- créés à la demande : certains manquent
+		if control and control.SetEnabled then
+			control:SetEnabled(enabled)
+		end
+	end
 	row.filling = false
 end
 

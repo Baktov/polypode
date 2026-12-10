@@ -726,6 +726,12 @@ end
 -- API publique du thème
 -- ---------------------------------------------------------------------------------------------
 
+-- Libellé du thème de la session (« EllesmereUI », « Natif WoW »...), pour les options grisées.
+function P.GetActiveThemeLabel()
+	local labels = { polypode = "Polypode", native = L["Natif WoW"], ellesmere = "EllesmereUI", elvui = "ElvUI" }
+	return labels[ActiveTheme()] or ActiveTheme()
+end
+
 -- Thème Polypode actif pour cette session ?
 function P.IsPolypodeTheme()
 	return ActiveTheme() == "polypode"

@@ -644,7 +644,7 @@ Option **Thème** (Options → AddOns → Polypode, pour tous vos personnages, a
 
 Un thème EllesmereUI ou ElvUI choisi alors que l'addon n'est plus chargé revient au thème Polypode.
 
-Option **Police du thème Polypode** (thème Polypode seulement, appliquée tout de suite) : police des textes des fenêtres de Polypode et de ses modules. **Police du jeu** (défaut) : celle de WoW, comme avant ; **Alegreya Sans** (celle du site Histoire), **Arial Narrow** (fournie par le jeu) ou **Fira Sans Light** : plus fines. Les tailles restent celles du jeu (Alegreya Sans et Arial Narrow un point plus grand, leurs lettres étant plus petites). Alegreya Sans et Fira Sans Light sont livrées dans `Fonts/`, sous licence libre SIL Open Font License 1.1 (fichiers `Fonts/OFL-*.txt`). Avec les thèmes EllesmereUI, ElvUI ou natif, les polices ne changent pas.
+Option **Police du thème Polypode** (thème Polypode seulement, appliquée tout de suite) : police des textes des fenêtres de Polypode et de ses modules. **Police du jeu** (défaut) : celle de WoW, comme avant ; **Alegreya Sans** (celle du site Histoire), **Arial Narrow** (fournie par le jeu) ou **Fira Sans Light** : plus fines. Les tailles restent celles du jeu (Alegreya Sans et Arial Narrow un point plus grand, leurs lettres étant plus petites). Alegreya Sans et Fira Sans Light sont livrées dans `Fonts/`, sous licence libre SIL Open Font License 1.1 (fichiers `Fonts/OFL-*.txt`). Avec les thèmes EllesmereUI, ElvUI ou natif, les polices ne changent pas : cette option, le style et la couleur par module sont alors grisés (le thème Automatique prend EllesmereUI ou ElvUI s'ils sont chargés ; choisir le thème Polypode, puis `/reload`).
 
 Option **Animation des fenêtres** (avec tous les thèmes, appliquée tout de suite) : ouverture et fermeture des fenêtres de Polypode et de ses modules. **Sortie du bouton** (défaut) : la fenêtre grandit depuis le bouton cliqué pour l'ouvrir et y retourne à la fermeture (ouverte par un raccourci ou une commande : fondu) ; **Fondu et glissement** : elle apparaît en descendant de quelques pixels ; **Dépliage** : elle se déplie vers le bas ; **Aucune** : immédiat. Moins de 0,2 s à l'ouverture, 0,12 s à la fermeture. La fenêtre Téléports (boutons sécurisés) n'est jamais animée.
 
@@ -715,6 +715,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.36.2` : options **Style du thème Polypode**, **Police du thème Polypode** et **Style Plat : couleur par module** grisées (panneau d'options et petite fenêtre du clic droit) quand le thème de la session n'est pas Polypode (thème Automatique avec EllesmereUI ou ElvUI chargé, natif...) : elles y étaient sans effet. Leur description dit pourquoi.
 `2.36.1` : **Police du thème Polypode** : le changement de police s'applique vraiment tout de suite aux fenêtres déjà ouvertes (il fallait les fermer et les rouvrir, ou `/reload`).
 `2.36.0` : option **Police du thème Polypode** (Options > AddOns > Polypode, sous le style) : police du jeu (défaut), Alegreya Sans, Arial Narrow ou Fira Sans Light, plus fines, appliquée tout de suite à toutes les fenêtres de Polypode et de ses modules, avec le thème Polypode. Les modules passent leurs textes par `P.Font`.
 
