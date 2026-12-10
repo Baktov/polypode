@@ -269,17 +269,19 @@ end
 P.OnLanguageApplied(function()
 	StaticPopupDialogs[ADD_MEMBER_POPUP] = {
 		text = "%s", -- phrase complète formatée par AddMemberOrAsk (trois valeurs)
+		-- OnButtonN (2.38.1) : Échap appelle OnCancel avec la même raison que le 2e bouton ; sans
+		-- OnCancel, Échap ferme seulement, comme « Annuler ».
 		button1 = L["Ajouter"],
 		button2 = L["Nouvelle équipe"],
-		OnAccept = function(_, data)
+		button3 = CANCEL,
+		OnButton1 = function(_, data)
 			P.AddTeamMember(data.team, data.key)
 			P.RefreshUI()
 		end,
-		OnCancel = function(_, data, reason)
-			if reason == "clicked" and data then -- « Nouvelle équipe » (Échap : rien)
-				PromptNewTeam(data.key)
-			end
+		OnButton2 = function(_, data)
+			PromptNewTeam(data.key)
 		end,
+		OnButton3 = function() end,
 		timeout = 0,
 		whileDead = true,
 		hideOnEscape = true,
