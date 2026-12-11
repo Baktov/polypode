@@ -194,15 +194,22 @@ pas livrer s'ajoute aux exclusions en tête du programme.
 Sur CurseForge, Polypode a **une seule page** : le fichier envoyé contient tous les modules.
 
 ```
-python Polypode\tools\publier_paquet.py           # Polypode-<date>.zip, .notes.md et .notes.en.md (dossier temporaire)
-python Polypode\tools\publier_paquet.py --noter   # après l'envoi sur CurseForge
+python Polypode\tools\publier_paquet.py                    # Polypode-<date>.zip, .notes.md, .notes.en.md et .json (dossier temporaire)
+python Polypode\tools\publier_paquet.py --envoyer --essai  # vérifie clé, projet et versions du jeu, sans envoyer
+python Polypode\tools\publier_paquet.py --envoyer          # envoi par l'API de CurseForge, puis noté
+python Polypode\tools\publier_paquet.py --noter            # après un envoi à la main sur CurseForge
 ```
 
 Prend la **dernière version publiée sur GitHub** (étiquette) de chaque module de la liste `MODULES`
 en tête du programme, avec les mêmes exclusions que `publier_version.py` : publier d'abord les
 modules modifiés. En plus, seules les extensions de `ALLOWED_EXT` sont livrées (code, images, sons,
 polices, `.md`, `.txt` : les autres sont écartées et listées) et `tools/` de Polypode est écarté
-(`PACK_EXCLUDE_DIRS` : `import_bnet.py` reste dans la publication GitHub). `--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
+(`PACK_EXCLUDE_DIRS` : `import_bnet.py` reste dans la publication GitHub). `--envoyer` et `--noter` reprennent le paquet déjà fabriqué
+(versions des modules dans `Polypode-<date>.json`) sans rien refaire : la traduction des notes est
+gardée. `--envoyer` (API d'envoi de CurseForge ; clé et identifiant du projet dans
+`%USERPROFILE%\.polypode\curseforge.json`, hors des dépôts ; versions du jeu : la plus récente de
+Retail 12.x et de WoW Forever 1.60.x, `GAME_VERSION_PREFIXES`) refuse des notes encore marquées
+`TO_TRANSLATE`, puis note le paquet. `--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
 nouveautés du paquet suivant. Le changelog CurseForge est en **anglais** : `.notes.en.md` (titres
 `## Title-enUS`), dont les lignes de version, reprises des README français et marquées `TO_TRANSLATE`,
 sont à traduire avant l'envoi. Marche à suivre complète : `Publication/Curse/LISEZMOI.md`. Un
