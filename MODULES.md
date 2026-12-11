@@ -207,8 +207,9 @@ polices, `.md`, `.txt` : les autres sont écartées et listées) et `tools/` de 
 (`PACK_EXCLUDE_DIRS` : `import_bnet.py` reste dans la publication GitHub). `--envoyer` et `--noter` reprennent le paquet déjà fabriqué
 (versions des modules dans `Polypode-<date>.json`) sans rien refaire : la traduction des notes est
 gardée. `--envoyer` (API d'envoi de CurseForge ; clé et identifiant du projet dans
-`%USERPROFILE%\.polypode\curseforge.json`, hors des dépôts ; versions du jeu : la plus récente de
-Retail 12.x et de WoW Forever 1.60.x, `GAME_VERSION_PREFIXES`) refuse des notes encore marquées
+`%USERPROFILE%\.polypode\curseforge.json`, hors des dépôts ; versions du jeu : `GAME_VERSIONS`, versions
+en ligne de Retail et de WoW Forever nommées exactement, jamais celle du serveur de test, à mettre à
+jour à chaque patch) refuse des notes encore marquées
 `TO_TRANSLATE`, puis note le paquet. `--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
 nouveautés du paquet suivant. Le changelog CurseForge est en **anglais** : `.notes.en.md` (titres
 `## Title-enUS`), dont les lignes de version, reprises des README français et marquées `TO_TRANSLATE`,

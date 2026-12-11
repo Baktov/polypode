@@ -18,9 +18,9 @@ anglaises est donc gardée. L'envoi refuse des notes encore marquées TO_TRANSLA
 Envoi (API d'envoi de CurseForge, https://support.curseforge.com/support/solutions/articles/9000197321) :
 clé d'API créée sur le compte d'auteur CurseForge, rangée hors des dépôts dans le fichier
 CONFIG_PATH (JSON : {"token": "...", "project_id": 123456}) ; la variable d'environnement
-CURSEFORGE_TOKEN remplace la clé du fichier. Versions du jeu cochées : la plus récente de chaque
-préfixe de GAME_VERSION_PREFIXES (Retail 12.x et WoW Forever 1.60.x), à mettre à jour quand
-WoW Forever passe à 1.61.
+CURSEFORGE_TOKEN remplace la clé du fichier. Versions du jeu cochées : celles de GAME_VERSIONS,
+nommées exactement (version en ligne de Retail et de WoW Forever, jamais celle du serveur de
+test : CurseForge propose déjà la suivante) ; à mettre à jour à chaque patch en ligne.
 
 Version du paquet : la date du jour (2026.11.07 ; 2026.11.07.2 pour un deuxième paquet le même
 jour), nom affiché « Polypode <version> ». Le dernier paquet envoyé est noté dans
@@ -57,7 +57,7 @@ PACK_EXCLUDE_DIRS = {'Polypode': {'tools/'}}
 # Envoi sur CurseForge.
 API_ROOT = 'https://wow.curseforge.com/api'
 CONFIG_PATH = os.path.join(os.path.expanduser('~'), '.polypode', 'curseforge.json')
-GAME_VERSION_PREFIXES = [('Retail', '12.'), ('WoW Forever', '1.60.')]
+GAME_VERSIONS = [('Retail', '12.1.7'), ('WoW Forever', '1.60.1')]
 
 
 def read_manifest():
@@ -197,22 +197,14 @@ def api(path, token, data=None, content_type=None):
 
 
 def pick_game_versions(versions):
-    """Plus récente version de chaque préfixe (Retail 12.x, WoW Forever 1.60.x) : [(nom, id)]."""
+    """Identifiants CurseForge des versions de GAME_VERSIONS : [(libellé, id)]."""
     chosen = []
-    for label, prefix in GAME_VERSION_PREFIXES:
-        candidates = []
-        for v in versions:
-            name = v.get('name', '')
-            if name.startswith(prefix):
-                try:
-                    candidates.append((version_tuple(name), name, v['id']))
-                except ValueError:
-                    continue
-        if not candidates:
-            sys.exit(f'Aucune version du jeu {label} ({prefix}x) chez CurseForge : '
-                     'mettre à jour GAME_VERSION_PREFIXES.')
-        _, name, vid = max(candidates)
-        chosen.append((f'{label} {name}', vid))
+    for label, name in GAME_VERSIONS:
+        ids = [v['id'] for v in versions if v.get('name') == name]
+        if len(ids) != 1:
+            sys.exit(f'Version du jeu {label} {name} : {len(ids)} trouvée(s) chez CurseForge au lieu '
+                     'd\'une : vérifier GAME_VERSIONS.')
+        chosen.append((f'{label} {name}', ids[0]))
     return chosen
 
 
