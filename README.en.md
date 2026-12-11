@@ -436,7 +436,7 @@ of that).
   activities, all campaigns (who finished, started or did not do them) and the team's current
   **quests** (who completed them, has them in progress or still has to take them, `/poly quests`);
   on **WoW Forever**, tracking of the **Legacy** (points earned, spent per tree, to spend,
-  challenges); **Grid** window (**Grid** button of the title bar, `/poly grid`) of every character
+  challenges), library books, the sleeping bag and dungeon / raid access; **Grid** window (**Grid** button of the title bar, `/poly grid`) of every character
   by WoW account and team, and by race / class (information exchanged through Polypode, to install
   on each tracked character). Polypode exchanges the quest logs between your clients (at login and
   on each quest accepted, turned in or abandoned); automatic accepting, completing and sharing stay
