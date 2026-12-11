@@ -210,7 +210,9 @@ gardée. `--envoyer` (API d'envoi de CurseForge ; clé et identifiant du projet 
 `%USERPROFILE%\.polypode\curseforge.json`, hors des dépôts ; versions du jeu : `GAME_VERSIONS`, versions
 en ligne de Retail et de WoW Forever nommées exactement, jamais celle du serveur de test, à mettre à
 jour à chaque patch) refuse des notes encore marquées
-`TO_TRANSLATE`, puis note le paquet. `--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
+`TO_TRANSLATE`, puis note le paquet. `--map` (mêmes options) : page « Polypode Map Standalone »
+(Polypode Map seul, projet `MAP_PROJECT_ID`, envois notés dans `Publication/Curse/map/envoi.json`).
+`--noter` écrit `Publication/Curse/paquet.json` (versions envoyées), base des
 nouveautés du paquet suivant. Le changelog CurseForge est en **anglais** : `.notes.en.md` (titres
 `## Title-enUS`), dont les lignes de version, reprises des README français et marquées `TO_TRANSLATE`,
 sont à traduire avant l'envoi. Marche à suivre complète : `Publication/Curse/LISEZMOI.md`. Un

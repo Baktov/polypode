@@ -10,6 +10,12 @@ un travail non publié. Publier donc d'abord les modules modifiés avec publier_
     python tools/publier_paquet.py --envoyer --essai  # vérifie la clé, le projet, les versions du jeu, sans rien envoyer
     python tools/publier_paquet.py --envoyer          # envoie le ZIP et les notes anglaises traduites, puis note le paquet
     python tools/publier_paquet.py --noter            # paquet envoyé à la main sur CurseForge : le noter
+    python tools/publier_paquet.py --map [...]        # mêmes étapes pour la page Polypode Map Standalone
+
+--map : page CurseForge à part, « Polypode Map Standalone » (projet MAP_PROJECT_ID) : ZIP de
+Polypode Map seul, à sa dernière version publiée sur GitHub, notes reprises du README depuis la
+dernière version envoyée, notée dans MAP_MANIFEST (Publication/Curse/map/envoi.json, historique
+des envois). Même clé d'API, mêmes versions du jeu.
 
 --envoyer et --noter reprennent le paquet déjà fabriqué (ZIP, notes et versions des modules du
 fichier Polypode-<version>.json écrit à côté) : ils ne refont rien, la traduction des notes
@@ -58,6 +64,9 @@ PACK_EXCLUDE_DIRS = {'Polypode': {'tools/'}}
 API_ROOT = 'https://wow.curseforge.com/api'
 CONFIG_PATH = os.path.join(os.path.expanduser('~'), '.polypode', 'curseforge.json')
 GAME_VERSIONS = [('Retail', '12.1.7'), ('WoW Forever', '1.60.1')]
+# Page Polypode Map Standalone (--map) : identifiant public du projet (« About » de la page).
+MAP_PROJECT_ID = 1835490
+MAP_MANIFEST = os.path.join(ROOT, 'Publication', 'Curse', 'map', 'envoi.json')
 
 
 def read_manifest():
@@ -153,6 +162,74 @@ def build(args, previous, version, files):
     print('Puis : --envoyer (envoi par l\'API, puis noté), ou envoi à la main suivi de --noter.')
 
 
+def map_build(args):
+    """ZIP de Polypode Map seul (dernière version publiée) et notes anglaises à traduire."""
+    repo = os.path.join(ROOT, 'Polypode_Map')
+    git(repo, 'fetch', '--quiet', '--tags')
+    tag = last_release(repo)
+    if not tag:
+        sys.exit('Polypode_Map : aucune version publiée sur GitHub : lancer publier_version.py d\'abord.')
+    version = tag[1:]
+    local = toc_fields(repo, 'Polypode_Map')['Version']
+    if version_tuple(local) > version_tuple(version):
+        print(f'Attention : Polypode_Map {local} n\'est pas publié sur GitHub : la page prend {tag}.')
+    sent = read_map_manifest()
+    since = sent[-1]['version'] if sent else None
+    if since == version:
+        print(f'Attention : Polypode Map {version} est déjà envoyé sur la page Standalone.')
+    files = map_paths(args.dossier, version)
+    skipped = []
+    with zipfile.ZipFile(files['zip'], 'w', zipfile.ZIP_DEFLATED) as z:
+        kept, _ = add_module(z, repo, 'Polypode_Map', tag, ALLOWED_EXT, skipped)
+    print(f'{os.path.basename(files["zip"])} : {len(kept)} fichiers, dossier Polypode_Map')
+    if skipped:
+        print(f'Écartés (hors liste des extensions livrées) : {", ".join(skipped)}')
+    news = changes(repo, since, tag)
+    lines = [f'**Polypode Map {version}**' + (f' (since {since})' if since else ''), '',
+             *[f'{line} TO_TRANSLATE' for line in news], '',
+             '*Full version history (in French) in the README on GitHub.*']
+    with open(files['notes_en'], 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    with open(files['info'], 'w', encoding='utf-8') as f:
+        json.dump({'version': version}, f)
+    print(f'ZIP : {files["zip"]}\nNotes CurseForge (anglais) : {files["notes_en"]}')
+    if news:
+        print('À faire avant l\'envoi : traduire en anglais les lignes marquées TO_TRANSLATE des notes anglaises.')
+    print('Puis : --map --envoyer (envoi par l\'API, puis noté), ou envoi à la main suivi de --map --noter.')
+
+
+def read_map_manifest():
+    try:
+        with open(MAP_MANIFEST, encoding='utf-8') as f:
+            return json.load(f)['envois']
+    except FileNotFoundError:
+        return []
+
+
+def map_paths(folder, version):
+    base = os.path.join(folder, f'Polypode_Map-{version}')
+    return {'zip': base + '.zip', 'notes_en': base + '.notes.en.md', 'info': base + '.curse.json'}
+
+
+def map_built(args):
+    """Version de Polypode Map déjà fabriquée (dernière publiée sur GitHub) et ses fichiers."""
+    tag = last_release(os.path.join(ROOT, 'Polypode_Map'))
+    version = tag[1:] if tag else None
+    files = map_paths(args.dossier, version)
+    if not version or not os.path.exists(files['info']):
+        sys.exit('Pas de ZIP de Polypode Map fabriqué : lancer publier_paquet.py --map d\'abord.')
+    return version, files
+
+
+def map_note(version):
+    sent = read_map_manifest()
+    sent.append({'version': version, 'date': datetime.date.today().isoformat()})
+    with open(MAP_MANIFEST, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump({'envois': sent}, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    print(f'Noté : Polypode Map {version} dans {MAP_MANIFEST} (à committer dans C:\\PROJETS).')
+
+
 def built_info(files, version):
     """Paquet déjà fabriqué pour cette version : versions des modules (fichier .json)."""
     try:
@@ -171,13 +248,13 @@ def note(version, modules):
     print(f'Noté : paquet {version} dans {MANIFEST} (à committer dans C:\\PROJETS).')
 
 
-def read_config():
+def read_config(map_page=False):
     config = {}
     if os.path.exists(CONFIG_PATH):
         with open(CONFIG_PATH, encoding='utf-8') as f:
             config = json.load(f)
     token = os.environ.get('CURSEFORGE_TOKEN') or config.get('token')
-    project = config.get('project_id')
+    project = (config.get('map_project_id') or MAP_PROJECT_ID) if map_page else config.get('project_id')
     if not token or not project:
         sys.exit(f'Clé d\'API ou identifiant du projet manquant : remplir {CONFIG_PATH} '
                  '(JSON : {"token": "...", "project_id": 123456}).')
@@ -223,25 +300,31 @@ def multipart(fields, file_field, file_path):
     return b''.join(parts), f'multipart/form-data; boundary={boundary}'
 
 
-def send(args, version, files):
-    info = built_info(files, version)
+def upload(args, files, display_name, map_page=False):
+    """Envoie files['zip'] avec les notes anglaises files['notes_en'] ; rend vrai si envoyé."""
     with open(files['notes_en'], encoding='utf-8') as f:
         changelog = f.read()
     if 'TO_TRANSLATE' in changelog:
         sys.exit(f'Notes anglaises pas encore traduites (TO_TRANSLATE) : {files["notes_en"]}')
-    token, project = read_config()
+    token, project = read_config(map_page)
     game_versions = pick_game_versions(api('/game/versions', token))
-    metadata = {'changelog': changelog, 'changelogType': 'markdown', 'displayName': f'Polypode {version}',
+    metadata = {'changelog': changelog, 'changelogType': 'markdown', 'displayName': display_name,
                 'gameVersions': [vid for _, vid in game_versions], 'releaseType': 'release'}
-    print(f'Projet {project}, fichier {os.path.basename(files["zip"])}, nom « Polypode {version} », '
+    print(f'Projet {project}, fichier {os.path.basename(files["zip"])}, nom « {display_name} », '
           f'versions du jeu : {", ".join(f"{n} ({vid})" for n, vid in game_versions)}.')
     if args.essai:
         print('Essai : rien n\'est envoyé.')
-        return
+        return False
     body, content_type = multipart({'metadata': json.dumps(metadata)}, 'file', files['zip'])
     result = api(f'/projects/{project}/upload-file', token, body, content_type)
     print(f'Envoyé sur CurseForge : fichier n° {result.get("id")} (en attente de validation par CurseForge).')
-    note(version, info['modules'])
+    return True
+
+
+def send(args, version, files):
+    info = built_info(files, version)
+    if upload(args, files, f'Polypode {version}'):
+        note(version, info['modules'])
 
 
 def main():
@@ -252,7 +335,18 @@ def main():
     parser.add_argument('--essai', action='store_true', help='avec --envoyer : tout vérifier sans envoyer')
     parser.add_argument('--noter', action='store_true',
                         help='noter le paquet déjà fabriqué comme envoyé sur CurseForge (paquet.json)')
+    parser.add_argument('--map', action='store_true',
+                        help='page Polypode Map Standalone : Polypode Map seul (mêmes options)')
     args = parser.parse_args()
+
+    if args.map:
+        if args.envoyer or args.noter:
+            version, files = map_built(args)
+            if args.noter or upload(args, files, f'Polypode Map {version}', map_page=True):
+                map_note(version)
+        else:
+            map_build(args)
+        return
 
     previous = read_manifest()
     version = pack_version(previous)
