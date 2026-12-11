@@ -453,7 +453,7 @@ of that).
 - **Polypode Profiles** (Polypode Profil, https://github.com/Baktov/polypode-profil): **Profiles**
   button and `/poly profil`, library of the export strings of Edit Mode, talents, transmog, titles,
   equipment sets, macros, action bars, WoW options, key bindings, chat windows, the addon list and
-  addons (EllesmereUI, ElvUI, Baganator, MySlots, Simple Addon Manager...), plus the settings of any addon without export (direct write), shared by all your
+  addons (EllesmereUI, ElvUI, Baganator, MySlots, Simple Addon Manager...), plus the settings of any addon without export (direct write), with immediate sending of the Polypode settings to the group characters, shared by all your
   characters and exchanged between your logged-in clients.
 - **Polypode Map** (https://github.com/Baktov/polypode-map): **Map** button and `/poly map`, small
   permanent zone map (resizable, zoomable, fadable) showing the characters of the selected team,
