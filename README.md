@@ -721,6 +721,8 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.39.1` : allemand : guillemets » « à la place de „ “, absents des polices du jeu.
+
 `2.39.0` : « Personnages disponibles » : le clic droit demande toujours confirmation, avec ou sans leader dans l'équipe, et aussi sans équipe sélectionnée (création de l'équipe à son nom) ; « Nouvelle équipe » n'ajoute plus le personnage cliqué à l'équipe créée.
 
 `2.38.1` : fenêtre d'ajout à une équipe : troisième bouton « Annuler » ; Échap ne lance plus « Nouvelle équipe ».
