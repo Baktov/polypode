@@ -449,6 +449,7 @@ of that).
   button and `/poly histoire`, shared chronological journal of all your characters (logins, grouped
   team, delves, dungeons, M+ keys, raid bosses, achievements, levels, item level), by collapsible
   year, month and day or as a timeline (day, week, month), exchanged between your clients;
+  **Charts** view: level, item level and time played for all characters, a team or a single one;
   **Guild** view: guild chronicle, members, timeline and charts; export of
   old months to an archive (to install on each character, with Polypode Histoire Archive).
 - **Polypode Profiles** (Polypode Profil, https://github.com/Baktov/polypode-profil): **Profiles**

@@ -473,7 +473,8 @@ Polypode Suivi ; il peut être désactivé (il ne fait plus que le rappeler).
   groupée, gouffres, donjons, clés M+, boss de raid, hauts faits, niveaux, niveau d'objet), par
   année, mois et jour repliables ou en frise chronologique (jour, semaine, mois), échangé entre
   vos clients ; vue **Stats** : statistiques de tous les personnages relevées
-  chaque jour, graphique de leur évolution au survol ; vue **Guilde** : chronique, membres, frise et
+  chaque jour, graphique de leur évolution au survol ; vue **Graphiques** : niveau, niveau d'objet et temps joué de
+  tous les personnages, d'une équipe ou d'un seul ; vue **Guilde** : chronique, membres, frise et
   graphiques de la guilde ; export des mois anciens vers une
   archive (à installer sur chaque personnage, avec Polypode Histoire Archive).
 - **Polypode Profil** (https://github.com/Baktov/polypode-profil) : bouton **Profils** et
