@@ -534,13 +534,15 @@ function P.ShowTooltip(tooltip)
 			end
 		end
 	end
+	tooltip:Show()
 	if P.SkinTooltip then
-		local ok, err = pcall(P.SkinTooltip, tooltip) -- l'infobulle s'affiche quoi qu'il arrive
+		local ok, changed = pcall(P.SkinTooltip, tooltip) -- l'infobulle s'affiche quoi qu'il arrive
 		if not ok then
-			P.Debug("Infobulle : " .. tostring(err))
+			P.Debug("Infobulle : " .. tostring(changed))
+		elseif changed then
+			tooltip:Show() -- taille refaite avec la police du thème
 		end
 	end
-	tooltip:Show()
 end
 
 -- « Prénom Nom » d'après UnitName, ou le prénom seul.

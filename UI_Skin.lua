@@ -1079,11 +1079,15 @@ local function UnskinTooltip(tooltip)
 	end
 	skin:Hide()
 	if tooltip.NineSlice then
-		tooltip.NineSlice:SetAlpha(1)
+		tooltip.NineSlice:SetAlpha(skin.nineSliceAlpha or 1)
 	end
-	for fontString, base in pairs(skin.fonts) do
+	for fontString, old in pairs(skin.fonts) do
 		local r, g, b, a = fontString:GetTextColor()
-		fontString:SetFontObject(base)
+		fontString:SetFontObject(old.object)
+		local file, size, flags = fontString:GetFont()
+		if old.file and (file ~= old.file or size ~= old.size or flags ~= old.flags) then
+			fontString:SetFont(old.file, old.size, old.flags) -- police posée sans objet
+		end
 		fontString:SetTextColor(r, g, b, a)
 	end
 	wipe(skin.fonts)
@@ -1093,7 +1097,7 @@ local function BuildTooltipSkin(tooltip)
 	local skin = CreateFrame("Frame", nil, tooltip)
 	skin:SetAllPoints()
 	skin:Hide()
-	skin.fonts = {} -- [texte] = objet de police du jeu à remettre
+	skin.fonts = {} -- [texte] = { object, file, size, flags } à remettre
 	skin.bg = skin:CreateTexture(nil, "BACKGROUND")
 	skin.bg:SetAllPoints()
 	skin.edges = {}
@@ -1115,6 +1119,8 @@ local function BuildTooltipSkin(tooltip)
 	return skin
 end
 
+-- Renvoie vrai si une police a changé : l'infobulle est alors à remettre à sa taille (Show). À appeler
+-- après Show : EllesmereUI, même quand ce n'est pas le thème choisi, repose sa police à l'ouverture.
 function P.SkinTooltip(tooltip)
 	if ActiveTheme() ~= "polypode" or not tooltip.NineSlice then
 		return
@@ -1128,25 +1134,36 @@ function P.SkinTooltip(tooltip)
 	for i, edge in ipairs(skin.edges) do
 		edge:SetColorTexture(unpack(i == 1 and accent or s.border))
 	end
+	if not skin:IsShown() then
+		skin.nineSliceAlpha = tooltip.NineSlice:GetAlpha() -- 0 si EllesmereUI ou ElvUI l'a déjà masqué
+	end
 	tooltip.NineSlice:SetAlpha(0)
 	skin:Show()
-	local name = tooltip:GetName()
+	local name, changed = tooltip:GetName(), false
 	for line = 1, name and tooltip:NumLines() or 0 do
 		for _, side in ipairs({ "Left", "Right" }) do
 			local fontString = _G[name .. "Text" .. side .. line]
-			local base = fontString and fontString:GetFontObject()
-			local baseName = base and BaseFontName(base)
-			if baseName then
-				local r, g, b, a = fontString:GetTextColor()
-				skin.fonts[fontString] = base
-				fontString:SetFontObject(P.Font(baseName))
-				-- Titre au doré ordinaire du jeu : couleur de titre du style ; sinon couleur gardée.
-				local secret = issecretvalue and issecretvalue(r)
-				if not secret and line == 1 and r > 0.98 and math.abs(g - 0.82) < 0.02 and b < 0.02 then
-					r, g, b = s.title[1], s.title[2], s.title[3]
+			local base = line == 1 and side == "Left" and "GameTooltipHeaderText" or "GameTooltipText"
+			local font = _G[P.Font(base)]
+			if fontString and font then
+				local object = fontString:GetFontObject()
+				local file, size, flags = fontString:GetFont()
+				local wantedFile, wantedSize = font:GetFont()
+				if object ~= font or file ~= wantedFile or size ~= wantedSize then
+					local r, g, b, a = fontString:GetTextColor()
+					skin.fonts[fontString] = skin.fonts[fontString]
+						or { object = object or _G[base], file = file, size = size, flags = flags }
+					fontString:SetFontObject(font)
+					-- Titre au doré ordinaire du jeu : couleur de titre du style ; sinon couleur gardée.
+					local secret = issecretvalue and issecretvalue(r)
+					if not secret and line == 1 and r > 0.98 and math.abs(g - 0.82) < 0.02 and b < 0.02 then
+						r, g, b = s.title[1], s.title[2], s.title[3]
+					end
+					fontString:SetTextColor(r, g, b, a)
+					changed = true
 				end
-				fontString:SetTextColor(r, g, b, a)
 			end
 		end
 	end
+	return changed
 end
