@@ -645,7 +645,7 @@ Option **Thème** (Options → AddOns → Polypode, pour tous vos personnages, a
 | Thème | Rendu |
 |---|---|
 | **Automatique** (défaut) | EllesmereUI ou ElvUI s'ils sont chargés sur ce personnage (EllesmereUI d'abord), sinon Polypode en style Chronique. |
-| **Polypode** | Apparence propre à Polypode, en trois styles au choix (option **Style du thème Polypode**, appliquée tout de suite) : **Chronique** (bronze et or, double filet et losanges aux coins, comme le site Histoire), **Plat** (ardoise mate, trait de couleur en haut de chaque fenêtre ; avec **Style Plat : couleur par module**, une couleur par module : Histoire bronze, Data bleu, Suivi vert, Téléports violet, Map orange…) et **Fougère** (vert mousse et or). Fenêtres, bandeau de titre, cadres intérieurs, boutons, croix, cases à cocher, champs de saisie, barres de défilement et listes déroulantes (bouton plat à chevron, menu ouvert aux couleurs du style) de Polypode et de ses modules ; le panneau d'options de WoW garde son apparence. |
+| **Polypode** | Apparence propre à Polypode, en trois styles au choix (option **Style du thème Polypode**, appliquée tout de suite) : **Chronique** (bronze et or, double filet et losanges aux coins, comme le site Histoire), **Plat** (ardoise mate, trait de couleur en haut de chaque fenêtre ; avec **Style Plat : couleur par module**, une couleur par module : Histoire bronze, Data bleu, Suivi vert, Téléports violet, Map orange…) et **Fougère** (vert mousse et or). Fenêtres, bandeau de titre, cadres intérieurs, boutons, croix, cases à cocher, champs de saisie, barres de défilement et listes déroulantes (bouton plat à chevron, menu ouvert aux couleurs du style) et infobulles de Polypode et de ses modules ; le panneau d'options de WoW garde son apparence. |
 | **Natif WoW** | Fond sombre générique, bordure d'infobulle de WoW. |
 | **EllesmereUI** (s'il est installé) | Style EllesmereUI (fond, bordure, barre de titre avec titre centré, cadres intérieurs, boutons de fermeture — y compris la croix de la barre flottante d'équipe) selon votre thème. Le skin de Polypode doit aussi être actif dans EllesmereUI → Blizz UI Enhanced → Blizzard Window Skins → Third-Party Addons (module EllesmereUI Blizzard Skin). |
 | **ElvUI** (s'il est installé) | Style ElvUI (fond, cadres intérieurs et boutons de fermeture). |
@@ -723,6 +723,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.40.0` : thème Polypode : les **infobulles** de Polypode et de ses modules prennent le fond, la bordure, la couleur de titre et la police du style choisi ; celles du jeu et des autres addons ne changent pas.
 `2.39.1` : allemand : guillemets » « à la place de „ “, absents des polices du jeu.
 
 `2.39.0` : « Personnages disponibles » : le clic droit demande toujours confirmation, avec ou sans leader dans l'équipe, et aussi sans équipe sélectionnée (création de l'équipe à son nom) ; « Nouvelle équipe » n'ajoute plus le personnage cliqué à l'équipe créée.

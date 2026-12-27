@@ -1059,3 +1059,94 @@ function P.SkinButton(button)
 		S:HandleButton(button)
 	end
 end
+
+-- ---------------------------------------------------------------------------------------------
+-- Infobulles (2.40.0)
+-- ---------------------------------------------------------------------------------------------
+
+-- Infobulle aux couleurs et à la police du thème Polypode, le temps d'un affichage : GameTooltip est
+-- partagée avec le jeu et les autres addons, tout est donc remis à l'identique dès qu'elle est vidée
+-- ou cachée. Fond et bordure : cadre à nous au niveau de l'infobulle (comme son NineSlice, mis à alpha 0),
+-- fait de textures ancrées, sans BackdropTemplate, dont les calculs échouent quand le jeu rend la
+-- taille de l'infobulle secrète. Appelée par P.ShowTooltip ; sans effet avec un autre thème
+-- (EllesmereUI et ElvUI habillent eux-mêmes les infobulles du jeu).
+local tooltipSkins = setmetatable({}, { __mode = "k" })
+
+local function UnskinTooltip(tooltip)
+	local skin = tooltipSkins[tooltip]
+	if not skin or not skin:IsShown() then
+		return
+	end
+	skin:Hide()
+	if tooltip.NineSlice then
+		tooltip.NineSlice:SetAlpha(1)
+	end
+	for fontString, base in pairs(skin.fonts) do
+		local r, g, b, a = fontString:GetTextColor()
+		fontString:SetFontObject(base)
+		fontString:SetTextColor(r, g, b, a)
+	end
+	wipe(skin.fonts)
+end
+
+local function BuildTooltipSkin(tooltip)
+	local skin = CreateFrame("Frame", nil, tooltip)
+	skin:SetAllPoints()
+	skin:Hide()
+	skin.fonts = {} -- [texte] = objet de police du jeu à remettre
+	skin.bg = skin:CreateTexture(nil, "BACKGROUND")
+	skin.bg:SetAllPoints()
+	skin.edges = {}
+	for i, points in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" },
+		{ "TOPRIGHT", "BOTTOMRIGHT" } }) do
+		local edge = skin:CreateTexture(nil, "BORDER")
+		edge:SetPoint(points[1])
+		edge:SetPoint(points[2])
+		if i <= 2 then
+			edge:SetHeight(1)
+		else
+			edge:SetWidth(1)
+		end
+		skin.edges[i] = edge
+	end
+	tooltip:HookScript("OnTooltipCleared", UnskinTooltip)
+	tooltip:HookScript("OnHide", UnskinTooltip)
+	tooltipSkins[tooltip] = skin
+	return skin
+end
+
+function P.SkinTooltip(tooltip)
+	if ActiveTheme() ~= "polypode" or not tooltip.NineSlice then
+		return
+	end
+	local skin = tooltipSkins[tooltip] or BuildTooltipSkin(tooltip)
+	local s = Style()
+	local owner = tooltip.GetOwner and tooltip:GetOwner()
+	local accent = s.accentLine and Accent(owner and ModuleOf(owner))
+	skin:SetFrameLevel(tooltip:GetFrameLevel())
+	skin.bg:SetColorTexture(s.bg[1], s.bg[2], s.bg[3], 0.97)
+	for i, edge in ipairs(skin.edges) do
+		edge:SetColorTexture(unpack(i == 1 and accent or s.border))
+	end
+	tooltip.NineSlice:SetAlpha(0)
+	skin:Show()
+	local name = tooltip:GetName()
+	for line = 1, name and tooltip:NumLines() or 0 do
+		for _, side in ipairs({ "Left", "Right" }) do
+			local fontString = _G[name .. "Text" .. side .. line]
+			local base = fontString and fontString:GetFontObject()
+			local baseName = base and BaseFontName(base)
+			if baseName then
+				local r, g, b, a = fontString:GetTextColor()
+				skin.fonts[fontString] = base
+				fontString:SetFontObject(P.Font(baseName))
+				-- Titre au doré ordinaire du jeu : couleur de titre du style ; sinon couleur gardée.
+				local secret = issecretvalue and issecretvalue(r)
+				if not secret and line == 1 and r > 0.98 and math.abs(g - 0.82) < 0.02 and b < 0.02 then
+					r, g, b = s.title[1], s.title[2], s.title[3]
+				end
+				fontString:SetTextColor(r, g, b, a)
+			end
+		end
+	end
+end

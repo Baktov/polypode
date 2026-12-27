@@ -312,7 +312,7 @@ end
 -- « Glisser », « glisser/déposer », « glissez »..., et leurs équivalents anglais, allemands et
 -- espagnols : MOUSE_WORDS) est en bleu
 -- (P.CLICK_COLOR). P.ColorClicks(texte) colore un texte ; P.ShowTooltip([infobulle]) colore toutes
--- les lignes de l'infobulle (GameTooltip par défaut) puis l'affiche, à appeler à la place de
+-- les lignes de l'infobulle (GameTooltip par défaut), l'habille au thème Polypode (P.SkinTooltip) puis l'affiche, à appeler à la place de
 -- GameTooltip:Show(). Descriptions du panneau d'options : passées par P.ColorClicks.
 P.CLICK_COLOR = "|cff4da6ff"
 
@@ -532,6 +532,12 @@ function P.ShowTooltip(tooltip)
 					fontString:SetText(result)
 				end
 			end
+		end
+	end
+	if P.SkinTooltip then
+		local ok, err = pcall(P.SkinTooltip, tooltip) -- l'infobulle s'affiche quoi qu'il arrive
+		if not ok then
+			P.Debug("Infobulle : " .. tostring(err))
 		end
 	end
 	tooltip:Show()
