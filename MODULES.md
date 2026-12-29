@@ -20,7 +20,7 @@ travailler dans `ADDONS_POLYPODE` (son `CLAUDE.md` local importe ce fichier) :
 | `Polypode_Map` | <https://github.com/Baktov/polypode-map> | petite carte de zone permanente avec les personnages de l'équipe, les quêtes, TomTom (bouton Map) |
 | `Polypode_Photo` | <https://github.com/Baktov/Polypode-Photo> | mode photo (bouton Photo) |
 | `Polypode_Profil` | <https://github.com/Baktov/polypode-profil> | bibliothèque de chaînes d'export (bouton Profils) |
-| `Polypode_Quetes` | <https://github.com/Baktov/Polypode-quetes> | **obsolète** (1.3.0 : ne fait plus que le rappeler), dépôt **archivé** sur GitHub (lecture seule) : repris par le panneau « Quêtes » de Suivi |
+| `Polypode_Quetes` | <https://github.com/Baktov/polypode-quetes> | quêtes des personnages groupés : comparer, partager ce qui manque (bouton Quêtes) ; 2.0 réécrite, **en essai, pas encore publiée ni dans le paquet** ; la 1.x a été reprise par le panneau « Quêtes » de Suivi |
 | `Polypode_Suivi` | <https://github.com/Baktov/polypode-suivi> | suivi de l'équipe, des activités, des campagnes et des quêtes (bouton Suivi) |
 | `Polypode_Teleport` | <https://github.com/Baktov/polypode-teleport> | téléports de l'équipe, prêts ou en recharge, et boutons sécurisés pour utiliser le sien (bouton Téléports) |
 
@@ -103,6 +103,7 @@ Outils de Polypode (`Locale.lua`, 2.8.0 ; sélecteur 2.9.0 ; allemand et espagno
   | Map | Map | Karte | Mapa | Mappa | Mapa |
   | Photo | Photo | Foto | Foto | Foto | Foto |
   | Profils | Profiles | Profile | Perfiles | Profili | Perfis |
+  | Quêtes | Quests | Quests | Misiones | Missioni | Missões |
   | Suivi (Grille) | Tracker (Grid) | Tracker (Raster) | Seguimiento (Cuadrícula) | Monitoraggio (Griglia) | Acompanhamento (Grade) |
   | Téléports | Teleports | Teleporter | Teletransportes | Teletrasporti | Teleportes |
 
