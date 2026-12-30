@@ -551,7 +551,7 @@ local function CreateRowHandle(row, opts)
 				if i == 1 then
 					GameTooltip:AddLine(line)
 				else
-					GameTooltip:AddLine(line, 1, 1, 1, true)
+					GameTooltip:AddLine(line, 1, 1, 1)
 				end
 			end
 			P.ShowTooltip()
@@ -657,7 +657,7 @@ local function CreateScrollList(panel, formatFn, top, opts)
 					row.button:SetScript("OnEnter", function(self)
 						GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 						GameTooltip:AddLine(opts.button.text)
-						GameTooltip:AddLine(opts.button.tooltip, 1, 1, 1, true)
+						GameTooltip:AddLine(opts.button.tooltip, 1, 1, 1)
 						P.ShowTooltip()
 					end)
 					row.button:SetScript("OnLeave", GameTooltip_Hide)
@@ -1027,15 +1027,15 @@ function P.SetupChannelInput(editBox)
 		GameTooltip:AddLine(L["Canal dédié (optionnel)"])
 		GameTooltip:AddLine(L["Le plus simple : grouper vos personnages à la première connexion. "
 			.. "Vos Polypode se trouvent alors par le groupe (ou par une guilde commune), sans "
-			.. "rien régler ici."], 1, 1, 1, true)
+			.. "rien régler ici."], 1, 1, 1)
 		GameTooltip:AddLine(" ")
 		GameTooltip:AddLine(L["Le canal dédié sert dans les autres cas : plusieurs comptes WoW ou "
 			.. "Battle.net, personnages sans guilde commune, pas encore groupés. C'est un canal de "
 			.. "discussion commun à vos comptes, rejoint automatiquement et invisible dans le chat, "
-			.. "où vos Polypode se trouvent dès la connexion."], 1, 1, 1, true)
+			.. "où vos Polypode se trouvent dès la connexion."], 1, 1, 1)
 		GameTooltip:AddLine(" ")
 		GameTooltip:AddLine(L["Entrée (ou clic ailleurs) pour valider, vide pour désactiver. Partagé "
-			.. "avec vos autres Polypode connectés du même compte Battle.net."], 0.8, 0.8, 0.8, true)
+			.. "avec vos autres Polypode connectés du même compte Battle.net."], 0.8, 0.8, 0.8)
 		P.ShowTooltip()
 	end)
 	editBox:SetScript("OnLeave", GameTooltip_Hide)
@@ -1205,11 +1205,11 @@ local function SyncTooltip(self)
 	GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
 	GameTooltip:AddLine(L["Synchronisation"])
 	if state == "busy" then
-		GameTooltip:AddLine(L["Échanges en cours avec les autres clients Polypode."], 1, 0.82, 0, true)
+		GameTooltip:AddLine(L["Échanges en cours avec les autres clients Polypode."], 1, 0.82, 0)
 	elseif state == "ok" then
-		GameTooltip:AddLine(L["À jour : plus rien n'est envoyé ni reçu."], 0.3, 1, 0.3, true)
+		GameTooltip:AddLine(L["À jour : plus rien n'est envoyé ni reçu."], 0.3, 1, 0.3)
 	else
-		GameTooltip:AddLine(L["Aucun autre client Polypode trouvé pour l'instant."], 0.7, 0.7, 0.7, true)
+		GameTooltip:AddLine(L["Aucun autre client Polypode trouvé pour l'instant."], 0.7, 0.7, 0.7)
 	end
 	GameTooltip:AddDoubleLine(L["À envoyer (équipes, personnages)"], tostring(status.core), 0.8, 0.8, 0.8, 1, 1, 1)
 	GameTooltip:AddDoubleLine(L["À envoyer (modules)"], tostring(status.bulk), 0.8, 0.8, 0.8, 1, 1, 1)
@@ -1226,9 +1226,9 @@ local function SyncTooltip(self)
 	if state == "alone" then
 		GameTooltip:AddLine(L["Polypode chuchote aussi aux personnages connus de vos comptes pas encore vus "
 			.. "connectés, à la connexion et à l'ouverture de cette fenêtre (une fois par minute). "
-			.. "Un canal dédié commun les trouve toujours."], 0.7, 0.7, 0.7, true)
+			.. "Un canal dédié commun les trouve toujours."], 0.7, 0.7, 0.7)
 	end
-	GameTooltip:AddLine(L["Clic : chercher les autres clients maintenant."], 1, 1, 1, true)
+	GameTooltip:AddLine(L["Clic : chercher les autres clients maintenant."], 1, 1, 1)
 	P.ShowTooltip()
 end
 
@@ -1370,7 +1370,7 @@ local function CreateTitleButton(spec)
 				if i == 1 then
 					GameTooltip:AddLine(line)
 				else
-					GameTooltip:AddLine(line, 1, 1, 1, true)
+					GameTooltip:AddLine(line, 1, 1, 1)
 				end
 			end
 			P.ShowTooltip()
@@ -1803,8 +1803,8 @@ function P.BuildUI()
 	optionsBtn:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:AddLine(L["Options"])
-		GameTooltip:AddLine(L["Clic gauche : options de Polypode (Options > AddOns > Polypode)."], 1, 1, 1, true)
-		GameTooltip:AddLine(L["Clic droit : raccourcis clavier de Polypode."], 1, 1, 1, true)
+		GameTooltip:AddLine(L["Clic gauche : options de Polypode (Options > AddOns > Polypode)."], 1, 1, 1)
+		GameTooltip:AddLine(L["Clic droit : raccourcis clavier de Polypode."], 1, 1, 1)
 		P.ShowTooltip()
 	end)
 	optionsBtn:SetScript("OnLeave", GameTooltip_Hide)
@@ -1836,8 +1836,8 @@ function P.BuildUI()
 		GameTooltip:AddLine(L["Mode solo"])
 		GameTooltip:AddLine(L["Pour jouer un seul personnage : la fenêtre ne garde que « Personnages "
 			.. "disponibles », sans les équipes. Glissez votre personnage hors de la liste pour en "
-			.. "faire une barre flottante, avec les boutons des modules."], 1, 1, 1, true)
-		GameTooltip:AddLine(L["Réglage propre à ce personnage (aussi dans les options)."], 0.8, 0.8, 0.8, true)
+			.. "faire une barre flottante, avec les boutons des modules."], 1, 1, 1)
+		GameTooltip:AddLine(L["Réglage propre à ce personnage (aussi dans les options)."], 0.8, 0.8, 0.8)
 		P.ShowTooltip()
 	end)
 	soloCheck:SetScript("OnLeave", GameTooltip_Hide)
@@ -1901,7 +1901,7 @@ function P.BuildUI()
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:AddLine(L["Tout replier / déplier"])
 		GameTooltip:AddLine(L["Replie tous les comptes pour ne voir que leurs en-têtes, ou les déplie tous."],
-			1, 1, 1, true)
+			1, 1, 1)
 		P.ShowTooltip()
 	end)
 	collapseAllBtn:SetScript("OnLeave", GameTooltip_Hide)
@@ -1920,9 +1920,9 @@ function P.BuildUI()
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:AddLine(L["En Jeu"])
 		GameTooltip:AddLine(L["N'affiche que les personnages connectés (filtre d'affichage seulement)."],
-			1, 1, 1, true)
+			1, 1, 1)
 		GameTooltip:AddLine(L["Mémorisé à part en mode solo (actif par défaut) et hors mode solo "
-			.. "(inactif par défaut)."], 0.8, 0.8, 0.8, true)
+			.. "(inactif par défaut)."], 0.8, 0.8, 0.8)
 		P.ShowTooltip()
 	end)
 	inGameBtn:SetScript("OnLeave", GameTooltip_Hide)
@@ -1940,7 +1940,7 @@ function P.BuildUI()
 			GameTooltip:AddLine(" ")
 			GameTooltip:AddLine(heading, 1, 0.82, 0)
 			for _, line in ipairs(lines) do
-				GameTooltip:AddLine(line, 1, 1, 1, true)
+				GameTooltip:AddLine(line, 1, 1, 1)
 			end
 		end
 		Section(L["Découverte"], {
@@ -2012,8 +2012,8 @@ function P.BuildUI()
 		GameTooltip:AddLine(L["Ajouter la cible"])
 		GameTooltip:AddLine(L["Ajoute le joueur ciblé à la liste des personnages disponibles : il peut "
 			.. "ensuite rejoindre une équipe (clic droit avec l'équipe sélectionnée) et être "
-			.. "invité avec elle."], 1, 1, 1, true)
-		GameTooltip:AddLine(L["Partagé avec vos autres Polypode connectés."], 1, 1, 1, true)
+			.. "invité avec elle."], 1, 1, 1)
+		GameTooltip:AddLine(L["Partagé avec vos autres Polypode connectés."], 1, 1, 1)
 		P.ShowTooltip()
 	end)
 	addTargetBtn:SetScript("OnLeave", GameTooltip_Hide)
@@ -2344,13 +2344,13 @@ function P.BuildUI()
 		GameTooltip:AddLine(L["Inviter l'équipe"])
 		if selectedTeam then
 			GameTooltip:AddLine(L["Invite dans votre groupe les membres de l'équipe « %s », sauf vous et ceux déjà groupés."]
-				:format(selectedTeam), 1, 1, 1, true)
+				:format(selectedTeam), 1, 1, 1)
 			GameTooltip:AddLine(L["L'équipe (nom, membres, leader) est aussi envoyée aux Polypode "
-				.. "de ses membres."], 1, 1, 1, true)
+				.. "de ses membres."], 1, 1, 1)
 		end
 		local reason = InviteBlockedReason()
 		if reason then
-			GameTooltip:AddLine(reason, 1, 0.1, 0.1, true)
+			GameTooltip:AddLine(reason, 1, 0.1, 0.1)
 		end
 		P.ShowTooltip()
 	end)

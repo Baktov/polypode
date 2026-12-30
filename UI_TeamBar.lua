@@ -553,7 +553,7 @@ local function ShowBarTooltip(self)
 		GameTooltip:AddLine(L["Clic gauche : inviter l'équipe (comme le bouton « Inviter l'équipe »)"], 1, 1, 1)
 		local reason = P.GetInviteBlockedReason(P.GetSelectedTeam())
 		if reason then
-			GameTooltip:AddLine(reason, 1, 0.1, 0.1, true)
+			GameTooltip:AddLine(reason, 1, 0.1, 0.1)
 		end
 		if not gamepad then
 			GameTooltip:AddLine(L["Clic droit : déplier / replier la liste des personnages"], 1, 1, 1)
@@ -575,14 +575,14 @@ local function ShowBarTooltip(self)
 	end
 	if solo then
 		GameTooltip:AddLine(L["Croix : masquer (glisser votre personnage hors de la fenêtre Polypode "
-			.. "pour la réafficher)"], 1, 1, 1, true)
+			.. "pour la réafficher)"], 1, 1, 1)
 	else
 		if not gamepad then
 			GameTooltip:AddLine(L["Maj + clic : envoyer cette position et cette taille aux personnages de "
-				.. "l'équipe dont la barre est masquée"], 1, 1, 1, true)
+				.. "l'équipe dont la barre est masquée"], 1, 1, 1)
 		end
 		GameTooltip:AddLine(L["Croix : masquer (glisser une équipe hors de la fenêtre Polypode pour "
-			.. "la réafficher)"], 1, 1, 1, true)
+			.. "la réafficher)"], 1, 1, 1)
 	end
 	P.ShowTooltip()
 end
@@ -628,7 +628,7 @@ local function CreateModuleButton(spec)
 				if i == 1 then
 					GameTooltip:AddLine(line)
 				else
-					GameTooltip:AddLine(line, 1, 1, 1, true)
+					GameTooltip:AddLine(line, 1, 1, 1)
 				end
 			end
 			P.ShowTooltip()

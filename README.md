@@ -723,6 +723,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.40.2` : infobulles : plus de mots seuls sur leur ligne, les textes longs étaient coupés deux fois.
 `2.40.1` : infobulles du thème Polypode : bonne police aussi quand EllesmereUI est chargé (il reposait la sienne à l'ouverture), et son habillage des autres infobulles est laissé intact.
 `2.40.0` : thème Polypode : les **infobulles** de Polypode et de ses modules prennent le fond, la bordure, la couleur de titre et la police du style choisi ; celles du jeu et des autres addons ne changent pas.
 `2.39.1` : allemand : guillemets » « à la place de „ “, absents des polices du jeu.

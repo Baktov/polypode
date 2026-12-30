@@ -34,7 +34,9 @@ publique `P.*`, listée dans la section « Dépendances vers Polypode » de leur
 - **Infobulles** : toute notion de souris (« Clic », « Clic droit », « Maj + clic », « cliquable »,
   « Glisser », « glisser/déposer »...) est en **bleu**
   (`P.CLICK_COLOR`) : afficher une infobulle par `P.ShowTooltip()`, jamais `GameTooltip:Show()`
-  (repli local si la fonction manque) ; descriptions d'options passées par `P.ColorClicks(texte)`.
+  (repli local si la fonction manque) ; lignes ajoutées **sans** le retour automatique du jeu
+  (`AddLine(texte, r, g, b)`, pas de `true`) : `P.ShowTooltip` coupe déjà à 60 caractères, les deux
+  ensemble laissent des mots seuls ; descriptions d'options passées par `P.ColorClicks(texte)`.
 - **Langues** : tout texte affiché passe par la table de textes du module, `L["texte français"]`
   (section « Langues » ci-dessous) ; jamais de texte affiché écrit en dur.
 - **Textes affichés en jeu** : caractères latins courants seulement (accents, « », ·, × : oui) ; pas de flèches ni de symboles (→, ⇒, ✓, …) : absents des polices du jeu, ils s'affichent en carré vide (vu le 2026-10-18 dans la frise d'Histoire).

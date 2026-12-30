@@ -29,7 +29,7 @@ local function ShowItemTooltip(owner, item)
 	end
 	GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
 	GameTooltip:AddLine(item.setting:GetName())
-	GameTooltip:AddLine(item.tooltip, 1, 1, 1, true)
+	GameTooltip:AddLine(item.tooltip, 1, 1, 1)
 	P.ShowTooltip()
 end
 

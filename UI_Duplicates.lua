@@ -182,10 +182,10 @@ function P.MergeIconTooltip(owner, key)
 			others[#others + 1] = other
 		end
 	end
-	GameTooltip:AddLine(L["Même personnage que %s ?"]:format(JoinLabels(others)), 1, 1, 1, true)
+	GameTooltip:AddLine(L["Même personnage que %s ?"]:format(JoinLabels(others)), 1, 1, 1)
 	if P.IsDuplicateGroupIgnored(keys) then
-		GameTooltip:AddLine(L["Fusion refusée à la connexion."], 0.7, 0.7, 0.7, true)
+		GameTooltip:AddLine(L["Fusion refusée à la connexion."], 0.7, 0.7, 0.7)
 	end
-	GameTooltip:AddLine(L["Clic : fusionner ces fiches"], 1, 1, 1, true)
+	GameTooltip:AddLine(L["Clic : fusionner ces fiches"], 1, 1, 1)
 	P.ShowTooltip()
 end

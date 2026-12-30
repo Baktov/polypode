@@ -288,7 +288,7 @@ local function StripButton(strip, index)
 			if i == 1 then
 				GameTooltip:AddLine(line)
 			else
-				GameTooltip:AddLine(line, 1, 1, 1, true)
+				GameTooltip:AddLine(line, 1, 1, 1)
 			end
 		end
 		P.ShowTooltip()

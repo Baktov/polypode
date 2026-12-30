@@ -18,7 +18,7 @@ function P.ChannelSettingMixin:OnLoad()
 		GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
 		GameTooltip:AddLine(L["Gestion liste token"])
 		GameTooltip:AddLine(L["Ouvre la liste des autres comptes Battle.net autorisés sur le canal "
-			.. "dédié, pour voir leurs personnages et révoquer une autorisation."], 1, 1, 1, true)
+			.. "dédié, pour voir leurs personnages et révoquer une autorisation."], 1, 1, 1)
 		P.ShowTooltip()
 	end)
 	self.ManageButton:SetScript("OnLeave", GameTooltip_Hide)
@@ -73,7 +73,7 @@ function P.AccountSettingMixin:OnLoad()
 			.. "le donne pas aux addons : à saisir une fois par personnage. Sert au regroupement par "
 			.. "compte des personnages disponibles ; partagé avec vos autres Polypode. Enregistré à "
 			.. "Entrée ou en quittant le champ ; Échap annule ; vide = aucun compte. Même réglage que "
-			.. "Alt + clic sur un personnage dans la fenêtre Polypode."], 1, 1, 1, true)
+			.. "Alt + clic sur un personnage dans la fenêtre Polypode."], 1, 1, 1)
 		P.ShowTooltip()
 	end)
 	editBox:SetScript("OnLeave", GameTooltip_Hide)
@@ -114,7 +114,7 @@ end
 local function ShowListTooltip(owner, title, text)
 	GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
 	GameTooltip:AddLine(title)
-	GameTooltip:AddLine(text, 1, 1, 1, true)
+	GameTooltip:AddLine(text, 1, 1, 1)
 	P.ShowTooltip()
 end
 
