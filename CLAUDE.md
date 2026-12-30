@@ -47,7 +47,7 @@ n'ajoute une fonctionnalité que si elle sert directement cet objectif.
   `PolypodeTeleport_<id>`, message `TELE` à lui ; utilise aussi `P.GetSelectedTeam`, `P.GetTeamMembers`, `P.GetTeamLeader`). Polypode n'en sait
   rien : chacun ajoute son bouton de barre de titre par `P.AddTitleButton` (UI_Main.lua, empilés de droite à
   gauche depuis la croix) et sa commande par `P.RegisterSlashCommand` ; un compagnon échange ses propres
-  messages par `P.RegisterMessageHandler(type, fn(reste, expéditeur))` (appelé par `P.OnSyncMessage` après
+  messages par `P.RegisterMessageHandler(type, fn(reste, expéditeur)[, urgent])` (urgent : file d'envoi à part, avant toutes les autres, 2.41.0) (appelé par `P.OnSyncMessage` après
   la vérification du token), `P.RegisterPeerCallback(fn(expéditeur))` (appelé à chaque HELLO/HI reçu) et
   `P.WhisperOnline(message, cible)` (à cible, sinon aux clients connectés), et déclare les données qu'il garde d'un personnage par `P.RegisterCharacterData({ name, describe(clé) → texte|nil, remove(clé, fromSync) })` (Core.lua, 0.53.0 : appelé par `P.RemoveCharacter` — Maj + clic dans « Personnages disponibles », confirmation `POLYPODE_REMOVE_CHARACTER` listant `P.DescribeCharacterData(clé)` — et par `P.ApplyCharacterSync` à la réception d'une suppression, `fromSync` vrai), avec `P.IsSender` et
   `P.MAX_MESSAGE_LENGTH` (Sync.lua). API publique qu'ils utilisent (voir leur CLAUDE.md) : `P.AddTitleButton`,

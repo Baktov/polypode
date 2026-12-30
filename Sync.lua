@@ -143,6 +143,8 @@ local THROTTLED = {
 }
 local priorityQueue = {} -- messages du cœur
 local sendQueue = {} -- messages volumineux (compagnons, QLOG)
+local urgentQueue = {} -- messages courts attendus par le joueur (types « urgents » des compagnons) : avant tout
+local urgentKinds = {} -- [type] = true
 local pumping = false
 local lastSent, lastReceived = 0, 0 -- GetTime() du dernier message envoyé / reçu (voyant de synchro)
 local blockedUntil = {} -- [préfixe] = GetTime() jusqu'auquel il est épuisé
@@ -181,7 +183,7 @@ if PLAYER_NOT_FOUND and ChatFrame_AddMessageEventFilter then
 end
 
 local function Pump()
-	local queue = priorityQueue[1] and priorityQueue or sendQueue
+	local queue = urgentQueue[1] and urgentQueue or priorityQueue[1] and priorityQueue or sendQueue
 	local item = queue[1]
 	if not item then
 		pumping = false
@@ -226,7 +228,8 @@ function P.Broadcast(message, channel, target)
 		return
 	end
 	local kind = message:match("^[^:]+")
-	local queue = (messageHandlers[kind] or kind == "QLOG") and sendQueue or priorityQueue
+	local queue = urgentKinds[kind] and urgentQueue
+		or (messageHandlers[kind] or kind == "QLOG") and sendQueue or priorityQueue
 	queue[#queue + 1] = { message = message, channel = channel, target = target }
 	if channel == "WHISPER" and target then
 		-- L'erreur « hors ligne » peut citer le nom complet ou le nom seul.
@@ -313,7 +316,7 @@ function P.GetSyncStatus()
 		peers[#peers + 1] = name
 	end
 	table.sort(peers)
-	return { core = #priorityQueue, bulk = #sendQueue, lastSent = lastSent, lastReceived = lastReceived,
+	return { core = #priorityQueue, bulk = #sendQueue + #urgentQueue, lastSent = lastSent, lastReceived = lastReceived,
 		peers = peers }
 end
 
@@ -395,8 +398,11 @@ P.MAX_MESSAGE_LENGTH = MAX_MESSAGE_LENGTH
 local peerCallbacks = {} -- fonctions(expéditeur) appelées à chaque HELLO/HI reçu
 
 -- Reçoit les messages « type:token:reste » d'un type propre au compagnon (token déjà vérifié).
-function P.RegisterMessageHandler(kind, handler)
+-- urgent (2.41.0) : ses envois passent avant tous les autres ; pour peu de messages courts, dont le
+-- joueur attend l'effet (sinon, à la connexion, ils attendraient 15 s derrière toute la synchro).
+function P.RegisterMessageHandler(kind, handler, urgent)
 	messageHandlers[kind] = handler
+	urgentKinds[kind] = urgent or nil
 end
 
 -- Appelle callback(expéditeur) à chaque client qui s'annonce (HELLO/HI), pour lui envoyer ses
