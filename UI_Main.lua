@@ -1232,6 +1232,62 @@ local function SyncTooltip(self)
 	P.ShowTooltip()
 end
 
+-- ATTENTE SUR LES ICÔNES POLYPODE (minimap, barre flottante) : roue qui tourne pendant un échange
+-- soutenu avec les autres clients (connexion, /reload, envoi des réglages). Quelques messages isolés
+-- (état d'un membre, action du leader) ne l'affichent pas.
+local SPIN_START = 5 -- messages en file, ou passés pendant la fenêtre de mesure, pour l'afficher
+local SPIN_KEEP = 2 -- messages passés pendant cette fenêtre pour la garder, file vide
+local SPIN_TICKS = 4 -- fenêtre de mesure : 4 x SYNC_TICK = 2 s
+local spinners = {} -- { spinner, button }
+local totals = {} -- totaux des derniers relevés, du plus ancien au plus récent
+local spinning = false
+
+local function UpdateSpinners()
+	local pending, total = P.GetSyncActivity()
+	totals[#totals + 1] = total
+	if #totals > SPIN_TICKS + 1 then
+		table.remove(totals, 1)
+	end
+	local was = spinning
+	spinning = pending >= (spinning and 1 or SPIN_START) or total - totals[1] >= (spinning and SPIN_KEEP or SPIN_START)
+	for _, item in ipairs(spinners) do
+		if spinning ~= was then
+			item.spinner:SetShown(spinning)
+		end
+		-- Infobulle ouverte sur l'icône : compte à jour.
+		if (spinning or was) and GameTooltip:IsOwned(item.button) and item.button:IsMouseOver() then
+			item.button:GetScript("OnEnter")(item.button)
+		end
+	end
+end
+
+-- Pose l'attente par-dessus icon (région du bouton button), sans gêner ses clics.
+function P.AddSyncSpinner(button, icon)
+	local spinner = CreateFrame("Frame", nil, button, "LoadingSpinnerTemplate")
+	spinner:ClearAllPoints()
+	spinner:SetPoint("TOPLEFT", icon, "TOPLEFT", -2, 2)
+	spinner:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 2, -2)
+	spinner:SetFrameLevel(button:GetFrameLevel() + 5)
+	spinner:EnableMouse(false)
+	spinner:SetShown(spinning)
+	spinners[#spinners + 1] = { spinner = spinner, button = button }
+	if #spinners == 1 then
+		C_Timer.NewTicker(SYNC_TICK, UpdateSpinners)
+	end
+end
+
+-- Lignes de l'infobulle de ces icônes, pendant un échange.
+function P.AddSyncTooltipLines()
+	if not spinning then
+		return
+	end
+	GameTooltip:AddLine(L["Échanges en cours avec les autres clients Polypode."], 1, 0.82, 0)
+	local pending = P.GetSyncActivity()
+	if pending > 0 then
+		GameTooltip:AddLine(L["Messages à envoyer : %d"]:format(pending), 0.8, 0.8, 0.8)
+	end
+end
+
 local function BuildSyncStatus(f, anchor)
 	local indicator = CreateFrame("Button", nil, f)
 	indicator:SetSize(60, 20)

@@ -87,6 +87,7 @@ function P.BuildMinimapButton()
 	b:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_LEFT")
 		GameTooltip:AddLine("Polypode")
+		P.AddSyncTooltipLines()
 		GameTooltip:AddLine(L["Clic : ouvrir/fermer la fenêtre"], 1, 1, 1)
 		GameTooltip:AddLine(L["Glisser : déplacer le bouton"], 1, 1, 1)
 		P.ShowTooltip()
@@ -95,6 +96,7 @@ function P.BuildMinimapButton()
 		GameTooltip:Hide()
 	end)
 
+	P.AddSyncSpinner(b, icon)
 	UpdatePosition(b)
 	P.ui.minimapButton = b
 	if P.db.minimap.hide then

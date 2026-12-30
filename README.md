@@ -582,6 +582,9 @@ Un bouton en forme de **main** est placé autour de la minimap :
 - **Clic gauche** : ouvrir/fermer la fenêtre Polypode.
 - **Glisser** : déplacer le bouton autour de la minimap (position mémorisée pour le compte).
   Fonctionne avec une minimap ronde ou carrée (ElvUI).
+- **Roue qui tourne** sur l'icône, ici et sur celle de la barre flottante : des données s'échangent avec vos
+  autres clients (connexion, `/reload`, envoi des réglages). L'infobulle dit combien de messages restent à
+  envoyer. La roue disparaît environ deux secondes après la fin.
 
 Avec **EllesmereUI Minimap**, le bouton est rangé automatiquement dans le tiroir de
 boutons d'EllesmereUI, qui gère alors sa position.
@@ -723,6 +726,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.42.0` : roue d'attente sur l'icône Polypode (minimap et barre flottante) pendant les échanges entre vos clients, avec le nombre de messages à envoyer dans l'infobulle.
 `2.41.0` : synchro : un module peut envoyer en priorité ses messages courts (Polypode Quêtes : les journaux n'attendent plus la fin de la synchro de connexion).
 `2.40.2` : infobulles : plus de mots seuls sur leur ligne, les textes longs étaient coupés deux fois.
 `2.40.1` : infobulles du thème Polypode : bonne police aussi quand EllesmereUI est chargé (il reposait la sienne à l'ouverture), et son habillage des autres infobulles est laissé intact.

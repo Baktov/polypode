@@ -555,6 +555,9 @@ A **hand**-shaped button is placed around the minimap:
 - **Left-click**: open/close the Polypode window.
 - **Drag**: move the button around the minimap (position remembered for the account). Works with
   a round or square minimap (ElvUI).
+- **Spinning wheel** on the icon, here and on the floating bar: data is being exchanged with your other
+  clients (login, `/reload`, sending settings). The tooltip shows how many messages are left to send. The
+  wheel disappears about two seconds after the end.
 
 With **EllesmereUI Minimap**, the button is automatically put in the EllesmereUI button drawer,
 which then handles its position.

@@ -147,6 +147,7 @@ local urgentQueue = {} -- messages courts attendus par le joueur (types « urgen
 local urgentKinds = {} -- [type] = true
 local pumping = false
 local lastSent, lastReceived = 0, 0 -- GetTime() du dernier message envoyé / reçu (voyant de synchro)
+local messageCount = 0 -- messages envoyés et reçus depuis le chargement (attente sur les icônes)
 local blockedUntil = {} -- [préfixe] = GetTime() jusqu'auquel il est épuisé
 local nextPrefix = 1
 local messageHandlers = {} -- [type] = handler(reste, expéditeur) des compagnons (P.RegisterMessageHandler)
@@ -200,6 +201,7 @@ local function Pump()
 			if not THROTTLED[result] then
 				table.remove(queue, 1)
 				lastSent = GetTime()
+				messageCount = messageCount + 1
 				C_Timer.After(SEND_INTERVAL, Pump)
 				return
 			end
@@ -318,6 +320,11 @@ function P.GetSyncStatus()
 	table.sort(peers)
 	return { core = #priorityQueue, bulk = #sendQueue + #urgentQueue, lastSent = lastSent, lastReceived = lastReceived,
 		peers = peers }
+end
+
+-- Messages encore à envoyer, et total envoyé et reçu depuis le chargement (appel léger, répété).
+function P.GetSyncActivity()
+	return #priorityQueue + #sendQueue + #urgentQueue, messageCount
 end
 
 -- Groupe qui s'agrandit : s'y annonce (HELLO), car un client rejoint sans canal dédié ni
@@ -1041,6 +1048,7 @@ function P.OnSyncMessage(message, channel, sender)
 		return
 	end
 	lastReceived = GetTime() -- voyant de synchro : seulement nos comptes
+	messageCount = messageCount + 1
 
 	-- Réglages propres à ce compte : seulement de nos propres clients, jamais d'un compte
 	-- autorisé (pas de changement de canal ni d'autorisation en cascade).

@@ -811,6 +811,7 @@ local function Build()
 		end
 		GameTooltip:SetOwner(self, "ANCHOR_TOP")
 		GameTooltip:AddLine("Polypode")
+		P.AddSyncTooltipLines()
 		GameTooltip:AddLine(L["Clic : ouvrir / fermer la fenêtre Polypode"], 1, 1, 1)
 		if P.IsGamepadUI() then
 			GameTooltip:AddLine(P.GamepadMenuHint(), 1, 1, 1) -- options comprises dans le menu
@@ -825,6 +826,7 @@ local function Build()
 		P.ShowTooltip()
 	end)
 	iconBtn:SetScript("OnLeave", GameTooltip_Hide)
+	P.AddSyncSpinner(iconBtn, iconBtn:GetNormalTexture())
 
 	-- Indicateur plié (+) / déplié (-), à gauche du nom.
 	toggleIcon = bar:CreateTexture(nil, "OVERLAY")

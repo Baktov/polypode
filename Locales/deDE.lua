@@ -369,6 +369,7 @@ P.AddTranslations(P.L, "deDE", {
 	["il y a %d s"] = "vor %d Sek.",
 	["Synchronisation"] = "Synchronisation",
 	["Échanges en cours avec les autres clients Polypode."] = "Austausch mit den anderen Polypode-Clients läuft.",
+	["Messages à envoyer : %d"] = "Zu sendende Nachrichten: %d",
 	["À jour : plus rien n'est envoyé ni reçu."] = "Aktuell: Es wird nichts mehr gesendet oder empfangen.",
 	["Aucun autre client Polypode trouvé pour l'instant."] = "Noch kein anderer Polypode-Client gefunden.",
 	["À envoyer (équipes, personnages)"] = "Zu senden (Teams, Charaktere)",

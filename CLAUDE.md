@@ -249,7 +249,11 @@ Messages existants :
   gauche) : `P.GetSyncStatus()` = { `core`, `bulk` (tailles des files), `lastSent`, `lastReceived`
   (`GetTime()`, messages de nos comptes seulement), `peers` (`onlineChars` triés) } ; état `busy` (file
   non vide ou message de moins de `SYNC_QUIET` = 3 s), `ok`, `alone` (aucun pair) ; ticker 0,5 s tant que
-  la fenêtre est ouverte. **Doublons** (Core.lua, `P.MergeManualDuplicates(clé)`, appelé par
+  la fenêtre est ouverte. **Attente sur les icônes** (2.42.0, UI_Main.lua) : `P.AddSyncSpinner(bouton, icône)`
+  (minimap, barre flottante) pose un `LoadingSpinnerTemplate`, affiché dès 5 messages en file ou passés en 2 s
+  (`P.GetSyncActivity()` = en file, total envoyé + reçu), gardé tant qu'il en reste ou qu'il en passe 2 en 2 s ;
+  `P.AddSyncTooltipLines()` pour l'infobulle. Celui qui reçoit ne connaît pas le nombre restant.
+  **Doublons** (Core.lua, `P.MergeManualDuplicates(clé)`, appelé par
   `P.AddCharacter`) : une entrée à token remplace une entrée manuelle sans token du même personnage
   (prénom + nom de famille sur Forever, sinon prénom + royaume sans espaces) : places d'équipe et
   leader repris (`TeamChanged`), doublon retiré (`P.RemoveCharacter`). `P.AddTargetCharacter` : refus si
