@@ -20,7 +20,7 @@ travailler dans `ADDONS_POLYPODE` (son `CLAUDE.md` local importe ce fichier) :
 | `Polypode_Map` | <https://github.com/Baktov/polypode-map> | petite carte de zone permanente avec les personnages de l'équipe, les quêtes, TomTom (bouton Map) |
 | `Polypode_Photo` | <https://github.com/Baktov/Polypode-Photo> | mode photo (bouton Photo) |
 | `Polypode_Profil` | <https://github.com/Baktov/polypode-profil> | bibliothèque de chaînes d'export (bouton Profils) |
-| `Polypode_Quetes` | <https://github.com/Baktov/polypode-quetes> | quêtes des personnages groupés : comparer, partager ce qui manque (bouton Quêtes) ; 2.0 réécrite, **en essai, pas encore publiée ni dans le paquet** ; la 1.x a été reprise par le panneau « Quêtes » de Suivi |
+| `Polypode_Quetes` | <https://github.com/Baktov/polypode-quetes> | quêtes des personnages groupés : comparer, partager ce qui manque (bouton Quêtes) ; réécrite en 2.0 ; la 1.x a été reprise par le panneau « Quêtes » de Suivi |
 | `Polypode_Suivi` | <https://github.com/Baktov/polypode-suivi> | suivi de l'équipe, des activités, des campagnes et des quêtes (bouton Suivi) |
 | `Polypode_Teleport` | <https://github.com/Baktov/polypode-teleport> | téléports de l'équipe, prêts ou en recharge, et boutons sécurisés pour utiliser le sien (bouton Téléports) |
 
@@ -44,7 +44,7 @@ publique `P.*`, listée dans la section « Dépendances vers Polypode » de leur
   à l'écran.
 - Bloc de commentaire en tête de chaque fichier : `-- Polypode X: Fichier — rôle`.
 - Pas de global parasite : tout est `local`, dans la table d'addon (`ns`) ou sous `Polypode.`.
-- Retail (Interface 120000) et **WoW Forever** (16001) : tester l'existence de toute API récente
+- Retail (Interface 120107) et **WoW Forever** (16001) : tester l'existence de toute API récente
   (`if C_X and C_X.Fn then`), lectures fragiles sous `pcall` ; ne pas se fier à `WOW_PROJECT_ID`.
 - Tout contenu de taille variable **défile** (`P.CreateScrollList` / `P.SetListData`).
 - **Interface manette** de Blizzard (`P.IsGamepadUI()`, Polypode 2.15.1, testée avant usage) : Maj / Alt +

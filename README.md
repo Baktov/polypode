@@ -444,12 +444,14 @@ les glissant) reste à revoir.
 
 ## Addons compagnons (séparés)
 
-Sept fonctions sont des addons séparés, qui dépendent de Polypode et se chargent ou non depuis
+Huit fonctions sont des addons séparés, qui dépendent de Polypode et se chargent ou non depuis
 la liste des AddOns ; sans eux, Polypode fonctionne normalement. Chacun ajoute son bouton à la
 barre de titre de la fenêtre principale (à gauche de la croix) et sa commande `/poly`.
-**Polypode Quêtes** est **obsolète** : ses quêtes de l'équipe sont dans le panneau **Quêtes** de
-Polypode Suivi ; il peut être désactivé (il ne fait plus que le rappeler).
 
+- **Polypode Quêtes** (https://github.com/Baktov/polypode-quetes) : bouton **Quêtes** et `/poly quetes`,
+  compare les quêtes des personnages **groupés**, partage celles qui manquent, fait abandonner les autres après
+  aperçu et confirmation, et ne garde suivies que les quêtes communes (à installer sur chaque personnage).
+  Le panneau **Quêtes** de Polypode Suivi reste, et montre aussi les personnages déconnectés.
 - **Polypode Photo** (https://github.com/Baktov/Polypode-Photo) : bouton **Photo** et
   `/poly photo`, membres du groupe en pied, côte à côte, sur un fond au choix.
 - **Polypode Suivi** (https://github.com/Baktov/polypode-suivi) : bouton **Suivi** et
@@ -507,7 +509,7 @@ Polypode Suivi ; il peut être désactivé (il ne fait plus que le rappeler).
 | `/poly ui` | Ouvrir/fermer la fenêtre principale |
 | `/poly minimap` | Afficher/masquer l'icône de minimap |
 | `/poly options` | Ouvrir le panneau d'options (Options → AddOns → Polypode) |
-| `/poly quetes` | Quêtes du leader manquantes chez les membres : panneau « Quêtes » de **Polypode Suivi**, s'il est installé et activé |
+| `/poly quetes` | Quêtes des personnages groupés : fenêtre de **Polypode Quêtes** ; sans lui, panneau « Quêtes » de **Polypode Suivi** |
 | `/poly suivi` | Suivi de l'équipe : coffre, écus, ressources, renommées, runes (addon **Polypode Suivi**, s'il est installé et activé) |
 | `/poly data` | Données des personnages : niveau, or, métiers, équipement, sacs, banques, recherche d'objet (addon **Polypode Data**, s'il est installé et activé) |
 | `/poly profil` | Profils : chaînes d'export du mode Édition, des talents, de la transmogrification, des titres, des ensembles d'équipement, des options de WoW, des raccourcis, des fenêtres de discussion, de la liste des addons et des addons (addon **Polypode Profil**, s'il est installé et activé) |
@@ -726,7 +728,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
-`2.42.0` : roue d'attente sur l'icône Polypode (minimap et barre flottante) pendant les échanges entre vos clients, avec le nombre de messages à envoyer dans l'infobulle.
+`2.42.0` : roue d'attente sur l'icône Polypode (minimap et barre flottante) pendant les échanges entre vos clients, avec le nombre de messages à envoyer dans l'infobulle. Déclaré pour Retail 12.1.7.
 `2.41.0` : synchro : un module peut envoyer en priorité ses messages courts (Polypode Quêtes : les journaux n'attendent plus la fin de la synchro de connexion).
 `2.40.2` : infobulles : plus de mots seuls sur leur ligne, les textes longs étaient coupés deux fois.
 `2.40.1` : infobulles du thème Polypode : bonne police aussi quand EllesmereUI est chargé (il reposait la sienne à l'ouverture), et son habillage des autres infobulles est laissé intact.

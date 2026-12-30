@@ -421,12 +421,14 @@ modifier key; **Photo** (placing characters by dragging them) is still to be rev
 
 ## Companion addons (separate)
 
-Seven features are separate addons, which depend on Polypode and are enabled or not in the AddOns
+Eight features are separate addons, which depend on Polypode and are enabled or not in the AddOns
 list; without them, Polypode works normally. Each adds its button to the title bar of the main
-window (left of the close button) and its `/poly` command. **Polypode Quêtes** is **obsolete**: its
-team quests are in the **Quests** panel of Polypode Tracker; it can be disabled (it only reminds you
-of that).
+window (left of the close button) and its `/poly` command.
 
+- **Polypode Quests** (Polypode Quêtes, https://github.com/Baktov/polypode-quetes): **Quests** button and
+  `/poly quests`, compares the quests of the **grouped** characters, shares the missing ones, has the others
+  abandoned after a preview and a confirmation, and keeps only the common quests tracked (to install on each
+  character). The **Quests** panel of Polypode Tracker remains, and also shows offline characters.
 - **Polypode Photo** (https://github.com/Baktov/Polypode-Photo): **Photo** button and
   `/poly photo`, group members full length, side by side, on a background of your choice.
 - **Polypode Tracker** (Polypode Suivi, https://github.com/Baktov/polypode-suivi): **Tracker**
@@ -482,7 +484,7 @@ of that).
 | `/poly ui` | Open/close the main window |
 | `/poly minimap` | Show/hide the minimap icon |
 | `/poly options` | Open the options panel (Options > AddOns > Polypode) |
-| `/poly quetes` (or `/poly quests`) | Leader's quests missing on the members: "Quests" panel of **Polypode Tracker**, if installed and enabled |
+| `/poly quetes` (or `/poly quests`) | Quests of the grouped characters: window of **Polypode Quests**; without it, "Quests" panel of **Polypode Tracker** |
 | `/poly suivi` (or `/poly tracker`) | Team tracker: vault, crests, resources, renown, runes (**Polypode Tracker** addon, if installed and enabled) |
 | `/poly data` | Character data: level, gold, professions, equipment, bags, banks, item search (**Polypode Data** addon, if installed and enabled) |
 | `/poly profil` | Profiles: export strings of Edit Mode, talents, transmog, titles, equipment sets, WoW options, key bindings, chat windows, the addon list and addons (**Polypode Profiles** addon, if installed and enabled) |

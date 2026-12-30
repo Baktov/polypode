@@ -49,7 +49,7 @@ from publier_version import add_module, changes, git, last_release, toc_fields, 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # ADDONS_POLYPODE
 MODULES = ['Polypode', 'Polypode_Data', 'Polypode_Histoire', 'Polypode_Map', 'Polypode_Photo',
-           'Polypode_Profil', 'Polypode_Suivi', 'Polypode_Teleport']
+           'Polypode_Profil', 'Polypode_Quetes', 'Polypode_Suivi', 'Polypode_Teleport']
 MANIFEST = os.path.join(ROOT, 'Publication', 'Curse', 'paquet.json')
 # Seuls fichiers livrés sur CurseForge : ceux que le jeu lit (code, images, sons, polices) et la
 # documentation. Tout le reste (programmes comme tools/import_bnet.py, données de travail...) est
