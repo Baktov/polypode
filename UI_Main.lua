@@ -894,6 +894,112 @@ local function GroupRank(groupKey)
 	return groupKey == NO_ACCOUNT_GROUP and 2 or 1
 end
 
+local function SortAccountGroups(order)
+	table.sort(order, function(a, b)
+		local rankA, rankB = GroupRank(a.groupKey), GroupRank(b.groupKey)
+		if rankA ~= rankB then
+			return rankA < rankB
+		end
+		return a.label < b.label
+	end)
+end
+
+-- REGROUPEMENT PAR COMPTE DANS LES MODULES (2.43.0 : tableaux de Data et de Suivi) ---------------
+-- P.GroupItemsByAccount(items, collapsed) : items (avec .key, dans leur ordre) rangés sous un
+-- en-tête par compte WoW nommé, { accountHeader = true, groupKey, label, count, collapsed } ;
+-- collapsed = { [groupKey] = true } : comptes repliés (en-tête seul). Plusieurs lignes d'un même
+-- personnage restent ensemble et comptent pour un.
+function P.GroupItemsByAccount(items, collapsed)
+	local groups, order, counted = {}, {}, {}
+	for _, item in ipairs(items) do
+		local groupKey, label = AccountGroup(item.key)
+		local group = groups[groupKey]
+		if not group then
+			group = { accountHeader = true, groupKey = groupKey, label = label, count = 0, items = {},
+				collapsed = collapsed and collapsed[groupKey] or false }
+			groups[groupKey] = group
+			order[#order + 1] = group
+		end
+		group.items[#group.items + 1] = item
+		if not counted[item.key] then
+			counted[item.key] = true
+			group.count = group.count + 1
+		end
+	end
+	SortAccountGroups(order)
+	local result = {}
+	for _, group in ipairs(order) do
+		result[#result + 1] = group
+		if not group.collapsed then
+			for _, item in ipairs(group.items) do
+				result[#result + 1] = item
+			end
+		end
+	end
+	return result
+end
+
+-- Texte et infobulle d'un en-tête de P.GroupItemsByAccount.
+function P.AccountHeaderText(data)
+	return string.format("|cffffd200%s %s|r |cff999999(%d)|r", data.collapsed and "+" or "-", data.label, data.count)
+end
+
+function P.AccountHeaderTooltip(data)
+	return { data.label, data.collapsed and L["Clic : déplier"] or L["Clic : replier"] }
+end
+
+-- Case « (x par compte) » après le texte de la ligne d'en-tête d'un tableau (row.text). spec = {
+-- checked, onToggle(coché), room = largeur libre pour le nom et la case (nil : sans limite ; trop
+-- étroite : case seule, sans « par compte ») } ; nil : case masquée (lignes recyclées).
+function P.UpdateAccountCheck(row, spec)
+	local check = row.accountCheck
+	if not spec then
+		if check then
+			check:Hide()
+		end
+		return
+	end
+	if not check then
+		check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
+		check:SetSize(18, 18)
+		check.open = check:CreateFontString(nil, "OVERLAY", P.Font("GameFontDisableSmall"))
+		check.open:SetPoint("RIGHT", check, "LEFT", 0, 0)
+		check.open:SetText("(")
+		check.label = check:CreateFontString(nil, "OVERLAY", P.Font("GameFontDisableSmall"))
+		check.label:SetPoint("LEFT", check, "RIGHT", 0, 0)
+		check:SetScript("OnClick", function(self)
+			self.onToggle(self:GetChecked() and true or false)
+		end)
+		check:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_TOP")
+			GameTooltip:AddLine(L["Regrouper par compte"])
+			GameTooltip:AddLine(L["Range les personnages sous un en-tête par compte WoW, repliable d'un clic. Les comptes "
+				.. "sont ceux que vous avez nommés dans la fenêtre Polypode (Alt + clic sur un personnage)."], 1, 1, 1)
+			P.ShowTooltip()
+		end)
+		check:SetScript("OnLeave", GameTooltip_Hide)
+		if P.SkinCheckBox then
+			P.SkinCheckBox(check)
+		end
+		row.accountCheck = check
+	end
+	check.onToggle = spec.onToggle
+	check:SetChecked(spec.checked and true or false)
+	local text = row.text
+	local left = 4 + math.ceil(text.GetUnboundedStringWidth and text:GetUnboundedStringWidth() or text:GetStringWidth()) + 10
+	check.label:SetText(L["par compte"] .. ")")
+	local labelWidth = math.ceil(check.label:GetStringWidth())
+	if spec.room and left + 18 + labelWidth > spec.room then
+		check.label:SetText(")")
+		labelWidth = math.ceil(check.label:GetStringWidth())
+	end
+	check:SetHitRectInsets(-6, -labelWidth, 0, 0) -- le texte se clique aussi
+	check:SetFrameLevel(row:GetFrameLevel() + 3)
+	check:ClearAllPoints()
+	check:SetPoint("LEFT", row, "LEFT", left, 0)
+	check:Show()
+end
+
 -- Vrai si le personnage est connecté : soi-même, un Polypode annoncé pendant la session
 -- (P.IsCharacterOnline), ou un membre connecté de notre groupe (même sans Polypode).
 local function IsConnected(key)
@@ -2569,13 +2675,7 @@ function P.RefreshUI()
 			group.items[#group.items + 1] = item
 			group.online = group.online + (item.first and 1 or 0)
 		end
-		table.sort(order, function(a, b)
-			local rankA, rankB = GroupRank(a.groupKey), GroupRank(b.groupKey)
-			if rankA ~= rankB then
-				return rankA < rankB
-			end
-			return a.label < b.label
-		end)
+		SortAccountGroups(order)
 		characters = {}
 		wipe(accountGroupKeys)
 		for _, group in ipairs(order) do

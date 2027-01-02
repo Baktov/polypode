@@ -728,6 +728,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.43.0` : les tableaux de Polypode Data et de Polypode Suivi peuvent regrouper les personnages par compte WoW (outils partagés avec les modules).
 `2.42.0` : roue d'attente sur l'icône Polypode (minimap et barre flottante) pendant les échanges entre vos clients, avec le nombre de messages à envoyer dans l'infobulle. Déclaré pour Retail 12.1.7.
 `2.41.0` : synchro : un module peut envoyer en priorité ses messages courts (Polypode Quêtes : les journaux n'attendent plus la fin de la synchro de connexion).
 `2.40.2` : infobulles : plus de mots seuls sur leur ligne, les textes longs étaient coupés deux fois.
