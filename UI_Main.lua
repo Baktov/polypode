@@ -908,7 +908,8 @@ end
 -- P.GroupItemsByAccount(items, collapsed) : items (avec .key, dans leur ordre) rangés sous un
 -- en-tête par compte WoW nommé, { accountHeader = true, groupKey, label, count, collapsed } ;
 -- collapsed = { [groupKey] = true } : comptes repliés (en-tête seul). Plusieurs lignes d'un même
--- personnage restent ensemble et comptent pour un.
+-- personnage restent ensemble et comptent pour un. Chaque ligne reçoit accountIndent, le décalage à
+-- mettre devant son texte (2.43.1).
 function P.GroupItemsByAccount(items, collapsed)
 	local groups, order, counted = {}, {}, {}
 	for _, item in ipairs(items) do
@@ -920,6 +921,7 @@ function P.GroupItemsByAccount(items, collapsed)
 			groups[groupKey] = group
 			order[#order + 1] = group
 		end
+		item.accountIndent = "      "
 		group.items[#group.items + 1] = item
 		if not counted[item.key] then
 			counted[item.key] = true
