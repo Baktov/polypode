@@ -842,6 +842,7 @@ end
 -- P.SetCharacterAccount). Les personnages sans compte vont dans « Compte non renseigné ».
 -- Renvoie la clé de groupe et son libellé.
 local NO_ACCOUNT_GROUP = "~none"
+local ACCOUNT_INDENT = "      " -- décalage des personnages sous leur compte (item.accountIndent)
 
 -- En-tête de compte, en interface manette : replier / déplier, renommer.
 local function ShowAccountHeaderMenu(owner, data)
@@ -921,7 +922,7 @@ function P.GroupItemsByAccount(items, collapsed)
 			groups[groupKey] = group
 			order[#order + 1] = group
 		end
-		item.accountIndent = "      "
+		item.accountIndent = ACCOUNT_INDENT
 		group.items[#group.items + 1] = item
 		if not counted[item.key] then
 			counted[item.key] = true
@@ -2190,7 +2191,7 @@ function P.BuildUI()
 			return string.format("|cffffd200%s %s|r |cff999999(%d/%d)|r", data.collapsed and "+" or "-",
 				data.label, data.online, #data.items)
 		end
-		return FormatCharacter(data)
+		return (data.accountIndent or "") .. FormatCharacter(data)
 	end, HEADER_HEIGHT + INPUT_HEIGHT, {
 		onClick = function(data, mouseButton)
 			if mouseButton == "RightButton" and P.IsGamepadUI() then
@@ -2674,6 +2675,7 @@ function P.RefreshUI()
 				order[#order + 1] = groups[groupKey]
 			end
 			local group = groups[groupKey]
+			item.accountIndent = ACCOUNT_INDENT
 			group.items[#group.items + 1] = item
 			group.online = group.online + (item.first and 1 or 0)
 		end

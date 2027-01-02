@@ -728,6 +728,7 @@ aliases (`/poly accounts`, `/poly remove-account`); debug messages stay in Frenc
 
 ## Version
 
+`2.43.2` : « Personnages disponibles » regroupés par compte : noms des personnages décalés sous leur compte.
 `2.43.1` : regroupement par compte dans les modules : décalage des personnages sous leur compte.
 `2.43.0` : les tableaux de Polypode Data et de Polypode Suivi peuvent regrouper les personnages par compte WoW (outils partagés avec les modules).
 `2.42.0` : roue d'attente sur l'icône Polypode (minimap et barre flottante) pendant les échanges entre vos clients, avec le nombre de messages à envoyer dans l'infobulle. Déclaré pour Retail 12.1.7.
